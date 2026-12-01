@@ -7,11 +7,13 @@
  * - /team 點開該成員時，最下方會自動出現他的黑膠。
  *
  * 繳交表對應：
- *   成員姓名 → member　　網址代號 → id（英數小寫與連字號，之後不要改，會變成 /interactive/echoes/{id}）
- *   暱稱 → nickname（選填）　一句話介紹 → bio（選填）
- *   歌曲名稱 → songTitle　歌手 → songArtist　Spotify 連結 → spotify（直接貼分享連結）
- *   故事標題 → storyTitle　故事內容 → storyContent（空行分段、**粗體**；還沒寫可先留空）
- *   代表色 → accentColor（選填）　封面圖 → vinylCover（選填，放 /public/vinyl/）
+ *   成員姓名 → member　　網址代號 → id（英數小寫與連字號，之後不要改，分享連結是 /interactive/echoes?r={id}）
+ *   署名／暱稱 → nickname（選填，黑膠上顯示這個名字）　一句話介紹 → bio（選填）
+ *   歌曲名稱 → songTitle　歌手 → songArtist　專輯名稱 → album（選填，印在黑膠圓標下半圈）
+ *   Spotify 連結 → spotify（直接貼分享連結；專輯封面會自動從 Spotify 取得）
+ *   一句最打動你的歌詞 → lyric（選填，播放器裡放大成引言）
+ *   故事標題 → storyTitle（選填）　故事／推薦的話 → storyContent（空行分段、**粗體**；還沒寫可先留空）
+ *   代表色 → accentColor（選填）　封面圖 → vinylCover（選填，放 /public/vinyl/；填了就不用 Spotify 的封面）
  *
  * 這個檔案不含 email，前端可以安全匯入。
  */
@@ -22,6 +24,9 @@ export type EchoSubmission = {
   bio?: string;
   songTitle: string;
   songArtist: string;
+  album?: string;
+  /** 一句最打動你的歌詞 */
+  lyric?: string;
   spotify?: string;
   audioUrl?: string;
   externalUrl?: string;
@@ -39,6 +44,17 @@ export const echoSubmissions: EchoSubmission[] = [
     songTitle: "安九",
     songArtist: "老王樂隊",
     spotify: "https://open.spotify.com/track/0wRgHtaLt0CbQMt78EBALr",
+  },
+  {
+    member: "李宜潔",
+    id: "yijie",
+    nickname: "J",
+    songTitle: "One In A Million",
+    songArtist: "TWICE",
+    spotify: "https://open.spotify.com/track/6Nqp4bYrZgdVnAmWc9Ek39",
+    lyric: "You gotta know that you one in a million",
+    storyContent:
+      "我推薦的歌曲是 TWICE 的 One in a million，雖然不是最新的歌，但如果最近有遇到困難或壓力很大，覺得自己什麼事都做不好，心情低落的話，這首歌的歌詞和旋律能讓人重拾信心，恢復動力繼續努力。",
   },
 ];
 

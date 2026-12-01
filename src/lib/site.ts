@@ -10,6 +10,8 @@ const nchu = {
   nameEn: "National Chung Hsing University",
   url: "https://www.nchu.edu.tw/",
   logo: "/brand/nchu.png",
+  /** 頁面上顯示用（高 120px 的 WebP，比原 PNG 小一半以上）；logo 原檔留給結構化資料 */
+  logoImg: "/brand/nchu.webp",
   logoW: 854,
   logoH: 201,
 };
@@ -20,6 +22,8 @@ const oia = {
   nameEn: "Office of International Affairs, NCHU",
   url: "https://www.oia.nchu.edu.tw/",
   logo: "/brand/oia.png",
+  /** 頁面上顯示用（高 120px 的 WebP，比原 PNG 小一半以上）；logo 原檔留給結構化資料 */
+  logoImg: "/brand/oia.webp",
   logoW: 900,
   logoH: 185,
 };
@@ -30,6 +34,8 @@ const io = {
   nameEn: "Intuitive Observer",
   url: "",
   logo: "/brand/intuitive-observer.png",
+  /** 頁面上顯示用（高 120px 的 WebP，比原 PNG 小一半以上）；logo 原檔留給結構化資料 */
+  logoImg: "/brand/intuitive-observer.webp",
   logoW: 251,
   logoH: 235,
 };

@@ -15,10 +15,13 @@ import JsonLd from "@/components/JsonLd";
 import SectionHeading from "@/components/SectionHeading";
 import AsciiKoi from "@/components/AsciiKoi";
 import StatesScroll from "@/components/StatesScroll";
+import Echoes from "@/components/echoes/Echoes";
+import { staff, withCovers } from "@/lib/staff";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-export default function Home() {
+export default async function Home() {
+  const records = await withCovers(staff);
 
   return (
     <>
@@ -103,9 +106,23 @@ export default function Home() {
         <ProgramMarquee programs={programs} placeholders={comingSoonFilms} reflection />
       </section>
 
+      {/* ───────── 波紋的音像（黑膠唱片櫃） ───────── */}
+      <section aria-labelledby="echoes-h" className="container-x mt-20 md:mt-28 lg:mt-32">
+        <SectionHeading
+          id="echoes-h"
+          index={4}
+          eyebrow="Echoes of Home"
+          title="波紋的音像"
+          more={{ href: "/interactive/echoes", label: "前往黑膠互動館" }}
+        />
+        <div className="mt-8">
+          <Echoes staff={records} />
+        </div>
+      </section>
+
       {/* ───────── 前導短片 ───────── */}
       <section aria-labelledby="trailer-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="trailer-h" index={4} eyebrow="Trailer" title="前導短片" />
+        <SectionHeading id="trailer-h" index={5} eyebrow="Trailer" title="前導短片" />
         <div className="card reveal relative mt-8 aspect-video overflow-hidden">
           {site.trailerUrl ? (
             <iframe
@@ -133,7 +150,7 @@ export default function Home() {
 
       {/* ───────── 地圖與交通 ───────── */}
       <section aria-labelledby="map-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="map-h" index={5} eyebrow="Venue" title="地圖與交通指引" more={{ href: "/guide", label: "完整現場指引" }} />
+        <SectionHeading id="map-h" index={6} eyebrow="Venue" title="地圖與交通指引" more={{ href: "/guide", label: "完整現場指引" }} />
         <div className="mt-8 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
           <div className="reveal">
             <MapEmbed />
@@ -191,7 +208,7 @@ export default function Home() {
 
       {/* ───────── FAQ ───────── */}
       <section aria-labelledby="faq-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="faq-h" index={6} eyebrow="FAQ" title="常見問題" />
+        <SectionHeading id="faq-h" index={7} eyebrow="FAQ" title="常見問題" />
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
           <Faq />
           <MerchPicker />

@@ -86,8 +86,8 @@ export default function FilmDetail({
         <aside className="grid content-start gap-5">
           {f.quote && (
             <figure className="reveal border-l-2 border-glow/60 pl-5">
-              <blockquote className="font-serif text-lg leading-relaxed text-moon">「{f.quote.text}」</blockquote>
-              <figcaption className="mt-3 text-sm text-dim">— {f.quote.by}</figcaption>
+              <blockquote className="font-name text-xl leading-relaxed text-moon">「{f.quote.text}」</blockquote>
+              <figcaption className="mt-3 font-name text-base text-dim">— {f.quote.by}</figcaption>
             </figure>
           )}
 

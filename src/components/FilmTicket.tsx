@@ -369,7 +369,7 @@ export default function FilmTicket({
                   <Barcode value={f.code} />
                 </div>
                 <div className="min-w-0 py-1">
-                  <h1 className="font-sans text-[28px] font-light leading-tight tracking-[0.15em] md:text-[30px] md:tracking-[0.12em] short:text-[26px]">{program.title}</h1>
+                  <h1 className="font-film text-[28px] leading-tight tracking-[0.15em] md:text-[30px] md:tracking-[0.12em] short:text-[26px]">{program.title}</h1>
                   {program.titleEn && <p className="mt-3 text-lg font-medium italic tracking-wider md:text-xl short:mt-2 short:text-lg">{program.titleEn}</p>}
                   <ul className="mt-8 grid gap-1.5 text-[15px] font-light tracking-[0.08em] md:mt-12 md:gap-2 md:text-lg short:mt-6 short:gap-1 short:text-base">
                     {meta.map((m) => (

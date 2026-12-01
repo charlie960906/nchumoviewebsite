@@ -102,7 +102,7 @@ export default function CrewBoard({ groups }: { groups: CrewBoardGroup[] }) {
                   className="group flex w-full flex-col items-center rounded-xl text-center outline-none focus-visible:ring-2 focus-visible:ring-glow focus-visible:ring-offset-4 focus-visible:ring-offset-night"
                 >
                   <Avatar p={p} className="w-full max-w-40 transition-[transform,border-color] duration-300 group-hover:-translate-y-1 group-hover:border-glow/45" />
-                  <span className="mt-2.5 text-[15px] font-bold tracking-wide text-moon sm:mt-3 sm:text-[17px]">{p.name}</span>
+                  <span className="mt-2.5 font-name text-[19px] tracking-wide text-moon sm:mt-3 sm:text-[22px]">{p.name}</span>
                   {p.sub && <span className="mt-0.5 text-sm text-dim">{p.sub}</span>}
                 </button>
               </li>
@@ -204,7 +204,7 @@ function Detail({
       </div>
 
       <div className="flex flex-1 flex-col px-6 pb-8 md:px-8">
-        <h2 id="crew-dialog-name" className="font-serif text-[34px] font-bold leading-tight tracking-wide text-moon">
+        <h2 id="crew-dialog-name" className="font-name text-[40px] leading-tight tracking-wide text-moon">
           {p.name}
         </h2>
         <p className="mt-1.5 text-[15px] text-glow">{p.title}</p>
@@ -242,7 +242,7 @@ function Detail({
         <div className="mt-auto pt-10">
           {p.echo ? (
             <Link
-              href={`/interactive/echoes/${p.echo.id}`}
+              href={`/interactive/echoes?r=${encodeURIComponent(p.echo.id)}`}
               className="group/vinyl flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-glow/40 hover:bg-white/[0.06]"
               style={{ "--accent": p.echo.accentColor } as React.CSSProperties}
             >
@@ -254,7 +254,7 @@ function Detail({
                 <span className="mt-1.5 block truncate text-lg font-bold text-moon">{p.echo.songTitle}</span>
                 <span className="block truncate text-sm text-dim">{p.echo.songArtist}</span>
                 <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-glow">
-                  閱讀故事
+                  聆聽這張黑膠
                   <ArrowRight aria-hidden size={15} className="transition-transform group-hover/vinyl:translate-x-1" />
                 </span>
               </span>

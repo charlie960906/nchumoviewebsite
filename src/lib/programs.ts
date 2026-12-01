@@ -70,7 +70,7 @@ export const allPrograms: Program[] = [
       directorEn: "Fiona ROAN Feng-I",
       countries: ["Taiwan"],
       color: "COLOR",
-      still: "/photo/美國女孩劇照.jpg",
+      still: "/photo/美國女孩劇照.webp",
       format: "DCP / 華語、英語發音，繁體中文字幕",
       awards: [
         { year: 2020, title: "第42屆優良電影劇本獎 特優" },
@@ -139,7 +139,8 @@ export const allPrograms: Program[] = [
       directorEn: "YAMASHITA Nobuhiro",
       countries: ["Japan"],
       color: "COLOR",
-      still: "/photo/Linda_Linda劇照.jpg",
+      // 劇照已隨下架移除；開發者預覽頁會顯示預留框
+      still: undefined,
       format: "DCP（4K 修復版）/ 日語發音，繁體中文字幕",
       awards: [
         { year: 2006, title: "電影旬報 年度十大影片 第六名" },

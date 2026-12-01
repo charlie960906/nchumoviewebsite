@@ -1,6 +1,7 @@
 import { code128B } from "./code128";
 import { site } from "./site";
 import { THEME } from "./theme";
+import { loadCoreFonts } from "./loadCoreFonts";
 
 /**
  * 撕下的電影票根：在瀏覽器端用 Canvas 畫成 1080×1350（4:5，IG 貼文尺寸）的 PNG。
@@ -29,11 +30,15 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
   const H = 1350;
   const f = s.fontFamily;
   const text = [s.title, s.titleEn ?? "", ...s.meta, THEME, site.name].join("");
+  // 只拿英數去 fonts.load：中文字會落進罕用字塊的整段範圍、誤下載（空字串時給 "A"）
+  const ascii = text.replace(/[^\x20-\x7E]/g, "") || "A";
   try {
+    // 自架中文字型只預載常用字檔（見 loadCoreFonts）；Inter 等其他字型照舊依文字載入
     await Promise.all([
-      document.fonts.load(`300 64px ${f}`, text),
-      document.fonts.load(`italic 500 38px ${f}`, text),
-      document.fonts.load(`700 40px ${f}`, text),
+      loadCoreFonts(f, [300, 500, 700]),
+      document.fonts.load(`300 64px ${f}`, ascii),
+      document.fonts.load(`italic 500 38px ${f}`, ascii),
+      document.fonts.load(`700 40px ${f}`, ascii),
     ]);
   } catch {}
 

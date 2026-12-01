@@ -1,5 +1,6 @@
 import { site } from "./site";
 import { THEME } from "./theme";
+import { loadCoreFonts } from "./loadCoreFonts";
 
 /**
  * 在瀏覽器端以 Canvas 產生 IG 限時動態尺寸（1080×1920）的分享卡片。
@@ -42,9 +43,11 @@ export async function renderCard(spec: CardSpec): Promise<Blob> {
 
   const all = [spec.kicker, ...spec.lines, spec.sub ?? "", spec.footnote ?? "", site.fullName].join("");
   try {
+    // 自架中文字型只預載常用字檔（見 loadCoreFonts）；英數照舊依文字載入
     await Promise.all([
-      document.fonts.load(`700 80px ${serif}`, all),
-      document.fonts.load(`400 36px ${sans}`, all),
+      loadCoreFonts(serif, [700]),
+      loadCoreFonts(sans, [400]),
+      document.fonts.load(`400 36px ${mono}`, all.replace(/[^\x20-\x7E]/g, "") || "A"),
     ]);
   } catch {}
 

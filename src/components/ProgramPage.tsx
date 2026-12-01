@@ -62,7 +62,7 @@ export default function ProgramPage({ p, dev = false }: { p: Program; dev?: bool
         eyebrow={p.kindLabel}
         title={
           <>
-            {title}
+            {p.kind === "film" ? <span className="font-film font-normal">{title}</span> : title}
             {p.titleEn && <span className="mt-2 block font-sans text-lg font-normal italic text-dim">{p.titleEn}</span>}
           </>
         }

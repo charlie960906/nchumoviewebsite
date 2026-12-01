@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { abs } from "@/lib/site";
 import { programs } from "@/lib/programs";
-import { staff } from "@/lib/staff";
 
 export const dynamic = "force-static";
 
@@ -30,6 +29,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/interactive/labels", 0.4, "monthly"),
     page("/interactive/home", 0.4, "monthly"),
     ...programs.filter((p) => p.slug !== "market").map((p) => page(`/program/${p.slug}`, 0.8)),
-    ...staff.map((s) => page(`/interactive/echoes/${s.id}`, 0.5, "monthly")),
   ];
 }

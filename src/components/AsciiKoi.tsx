@@ -943,7 +943,16 @@ export default function AsciiKoi({ className = "" }: { className?: string }) {
     let raf = 0;
     let last = performance.now();
     let visible = true;
+    // 手機／低階裝置降到約 30fps：點陣魚每格要畫上千個點，60fps 在手機上會長時間佔住主執行緒
+    const lowPower =
+      window.matchMedia("(max-width: 767px), (pointer: coarse)").matches ||
+      (navigator.hardwareConcurrency || 8) <= 4;
+    const minFrame = lowPower ? 1000 / 30 - 2 : 0;
     const loop = (now: number) => {
+      if (minFrame && now - last < minFrame) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       step(dt);

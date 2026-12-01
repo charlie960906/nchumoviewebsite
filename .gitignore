@@ -4,3 +4,9 @@ out
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+
+# 原始字型（800 MB+，只留在本機）；網站用的子集在 public/fonts/，由 scripts/subset-fonts.py 產生
+font/
+
+# 原始設計素材（體積大，只留在本機）；網站用的 WebP 在 public/photo/
+原始素材/

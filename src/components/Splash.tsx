@@ -4,7 +4,9 @@ const DROP = "M10 1C10 1 2 11 2 18a8 8 0 0 0 16 0C18 11 10 1 10 1Z";
 /**
  * 載入閘門 + 首次進站的加載畫面。
  *
- * 「準備好」＝ 中文字型（Google Fonts）載入完成 ＋ 首頁背景的魚畫出第一格（頁面沒有魚就不等）。
+ * 「準備好」＝ 自架中文字型（Ripple Display／Ripple Body，等 <head> 的樣式表載完後 document.fonts.load）載入完成。
+ *   用 'A' 觸發而不是中文字：常用字檔（core）同時含英數與中文，'A' 就能載入整個 core；
+ *   中文字會落進罕用字塊（ext）的整段 unicode-range，fonts.load 會連那些罕用字塊一起下載。 ＋ 首頁背景的魚畫出第一格（頁面沒有魚就不等）。
  * - 第一次進站（每個分頁工作階段一次）：顯示五滴水加載畫面，準備好且至少 2.5 秒後淡出，最多 6 秒。
  * - 之後的重新整理／再次進站：不顯示加載畫面，但整頁先透明（html.preparing），
  *   準備好才一次淡入，避免字型替換、Hero 動畫、魚晚出現造成的「卡一下」；最多等 1.2 秒。
@@ -13,8 +15,7 @@ const DROP = "M10 1C10 1 2 11 2 18a8 8 0 0 0 16 0C18 11 10 1 10 1Z";
  * 全部邏輯在 <head> 的同步 script（不用 next/script：beforeInteractive 不保證早於首次繪製）；
  * 只切 html 的 class，不改 React 擁有的 DOM，避免水合不一致。
  */
-const headScript = (fontsHref: string) => `(function(){var h=document.documentElement,w=window;
-var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(fontsHref)};
+const headScript = `(function(){var h=document.documentElement,w=window;
 var fontOk=false,koiOk=!!w.__koiReady,domOk=false,splash=true;
 try{splash=!sessionStorage.getItem('splashed')}catch(e){splash=false}
 h.classList.add(splash?'splashing':'preparing');if(!splash)h.classList.add('no-splash');
@@ -27,22 +28,23 @@ function finish(){if(done)return;done=true;
 function check(){if(done||!fontOk||!koiOk||!domOk)return;
  setTimeout(finish,splash?Math.max(0,2500-(Date.now()-t0)):0)}
 function fontDone(){fontOk=true;check()}
-l.onload=function(){var f=document.fonts;if(!f||!f.load)return fontDone();
- Promise.all([f.load('700 1em "Noto Serif TC"','泱興大'),f.load('400 1em "Noto Sans TC"','泱興大')]).then(fontDone,fontDone)};
-l.onerror=fontDone;document.head.appendChild(l);
+function loadFonts(){var f=document.fonts;if(!f||!f.load)return fontDone();
+ Promise.all([f.load('400 1em "Ripple Display"','A'),f.load('400 1em "Ripple Body"','A')]).then(fontDone,fontDone)}
+function afterCss(){var ls=[].slice.call(document.querySelectorAll('link[rel="stylesheet"]')),n=ls.length;
+ function one(){if(--n===0)loadFonts()}if(!n)return loadFonts();
+ ls.forEach(function(x){if(x.sheet)return one();x.addEventListener('load',one);x.addEventListener('error',one)})}
 w.addEventListener('koi-ready',function(){koiOk=true;check()});
-document.addEventListener('DOMContentLoaded',function(){domOk=true;if(!document.querySelector('[data-koi]'))koiOk=true;check()});
+document.addEventListener('DOMContentLoaded',function(){domOk=true;if(!document.querySelector('[data-koi]'))koiOk=true;afterCss();check()});
 setTimeout(finish,splash?6000:1200)})()`;
 
-/** 放在 <head> 最前面（同步執行，早於 body 繪製）；同時負責非同步載入中文字型 */
-export function SplashHeadScript({ fontsHref }: { fontsHref: string }) {
+/** 放在 <head> 最前面（同步執行，早於 body 繪製） */
+export function SplashHeadScript() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: headScript(fontsHref) }} />
-      {/* 沒有 JS 時不顯示加載畫面、直接載入字型 */}
+      <script dangerouslySetInnerHTML={{ __html: headScript }} />
+      {/* 沒有 JS 時不顯示加載畫面 */}
       <noscript>
         <style>{"#splash{display:none!important}"}</style>
-        <link rel="stylesheet" href={fontsHref} />
       </noscript>
     </>
   );

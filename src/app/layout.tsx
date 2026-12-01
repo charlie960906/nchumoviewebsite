@@ -17,10 +17,7 @@ import Splash, { SplashHeadScript } from "@/components/Splash";
 const GTM_ID = "GTM-TB3CFNB2";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-// 中文字型（Noto Sans／Serif TC）改由 Google Fonts 非同步載入：
-// next/font 會把數百個 unicode-range 區段打包成約 600 KB 的阻斷式 CSS，手機首屏會被拖慢好幾秒。
-const CJK_FONTS =
-  "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap";
+// 中文字型全部自架（src/app/fonts.css，含 Canvas 繪字），不再向 Google Fonts 載入 Noto。
 const jbMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-jb-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -73,9 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <SplashHeadScript fontsHref={CJK_FONTS} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <SplashHeadScript />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -90,7 +85,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`,
           }}
         />
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        {/* gtm.js（約 170 KB）等頁面載入完、主執行緒空閒時才載入，不和首屏搶頻寬與 CPU；事件會先排在 dataLayer 裡 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function g(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';document.head.appendChild(s)}function q(){'requestIdleCallback' in window?requestIdleCallback(g,{timeout:3000}):setTimeout(g,1500)}document.readyState==='complete'?q():addEventListener('load',q)})();`,
+          }}
+        />
       </head>
       <body className="min-h-dvh flex flex-col">
         <Splash />

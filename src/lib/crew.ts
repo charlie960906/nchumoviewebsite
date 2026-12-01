@@ -16,7 +16,7 @@ import { accentOf, findSubmission } from "@/lib/echo-submissions";
  * - also：兼任的其他組（選填）。成員只列在主要的組一次，姓名下方顯示「策展組&公關組」。
  * - duty：職責（選填，例如「策展顧問」），顯示在詳細資料面板。
  * - 「波紋的音像」黑膠：成員在 echo-submissions.ts 有繳交（member 填同一個姓名）就自動連動，
- *   點開成員的詳細資料最下方會出現他的黑膠與歌名，點擊跳轉到 /interactive/echoes/{id} 故事頁。
+ *   點開成員的詳細資料最下方會出現他的黑膠與歌名，點擊開啟 /interactive/echoes?r={id} 的播放器。
  * - 「關於我」取自成員 Gravatar 個人檔案的 About Me：伺服器端不抓（避免 40 多個請求拖慢換頁），
  *   頁面顯示後由瀏覽器在閒置時／點開成員時向 Gravatar 讀取。
  * - 資料來源：成員資料.xlsx（2026-11-25）。學號、手機、系級、詳細分類不放上網站。

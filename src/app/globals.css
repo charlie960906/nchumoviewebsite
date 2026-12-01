@@ -1,12 +1,15 @@
 @import "tailwindcss";
+/* 自架中文字型（scripts/subset-fonts.py 產生）：Ripple Body／Display／Name／Film／Round／Hand／Pixel */
+@import "./fonts.css";
 
 /* 矮螢幕的電腦版（筆電、瀏覽器工具列較多）：電影票 Hero 縮小內距與字級，讓整張票留在第一個畫面 */
 @custom-variant short (@media (min-width: 768px) and (max-height: 860px));
 
-/* 中文字型由 layout 非同步載入 Google Fonts；Canvas 繪字也讀這兩個變數 */
+/* Canvas 繪字（場地圖、分享卡）讀這兩個變數 */
 :root {
-  --font-noto-sans: "Noto Sans TC";
-  --font-noto-serif: "Noto Serif TC";
+  /* 變數名沿用舊名（Canvas 繪字在讀），實際已改成自架字型：內文源樣黑體、標題 851 マカポップ；不再載入 Noto */
+  --font-noto-sans: "Ripple Body";
+  --font-noto-serif: "Ripple Display", "Ripple Body";
 }
 
 /* ───────── 設計權杖（規格書 2.1 / 2.2 / 2.4） ───────── */
@@ -27,8 +30,20 @@
   --color-warn: #f59e0b;
   --color-err: #ef4444;
 
-  --font-sans: var(--font-inter), var(--font-noto-sans), "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), "Songti TC", "PMingLiU", serif;
+  /* 文章內文：英數走 Inter，中文走源樣黑體 TW */
+  --font-sans: var(--font-inter), "Ripple Body", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  /* 備用：大波浪圓體 */
+  --font-round: "Ripple Round", "Ripple Body", sans-serif;
+  /* 標題：851 マカポップ（缺字時退回源樣黑體）；全站 font-serif 的標題都會套用 */
+  --font-serif: "Ripple Display", "Ripple Body", "Songti TC", "PMingLiU", serif;
+  --font-display: var(--font-serif);
+  /* 人名、詩句、導演引言：辰宇落雁體 Thin */
+  --font-name: "Ripple Name", "Ripple Body", sans-serif;
+  /* 電影片名：しねきゃぷしょん 電影字幕體（缺的繁中字由無心補上） */
+  --font-film: "Ripple Film", "Ripple Body", sans-serif;
+  /* 備用：無心手寫體、俐方體 11 號像素字 */
+  --font-hand: "Ripple Hand", "Ripple Body", sans-serif;
+  --font-pixel: "Ripple Pixel", var(--font-jb-mono), monospace;
   --font-mono: var(--font-jb-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* 水波阻尼曲線 */
@@ -174,6 +189,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  /* 手寫／字幕字型只有單一字重，不讓瀏覽器硬加粗把筆畫糊掉 */
+  font-synthesis-weight: none;
 }
 ::selection { background: rgb(140 196 236 / 0.35); }
 
@@ -269,7 +286,7 @@ p { text-wrap: pretty; }
   .tag-glow { border-color: rgb(140 196 236 / 0.5); color: #bae6fd; background: rgb(140 196 236 / 0.1); }
 
   .prose-poem {
-    font-family: var(--font-serif);
+    font-family: var(--font-name);
     letter-spacing: 0.06em;
     line-height: 2.1;
   }

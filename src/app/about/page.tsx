@@ -58,7 +58,7 @@ export default function AboutPage() {
             <ul className="mt-5 grid gap-6 sm:grid-cols-2">
               {site.advisors.map((o) => (
                 <li key={o.name} className="grid content-start gap-3">
-                  <Image src={o.logo} alt={`${o.name} 標誌`} width={o.logoW} height={o.logoH} className="h-12 w-auto max-w-full object-contain object-left" />
+                  <Image src={o.logoImg} alt={`${o.name} 標誌`} width={o.logoW} height={o.logoH} className="h-12 w-auto max-w-full object-contain object-left" />
                   <div>
                     <p className="text-lg font-bold">
                       <a href={o.url} target="_blank" rel="noopener" className="hover:text-glow">
@@ -74,7 +74,7 @@ export default function AboutPage() {
           <div className="card reveal p-6 md:p-8" style={{ "--d": "80ms" } as React.CSSProperties}>
             <h3 className="text-xs tracking-widest text-dim">執行單位</h3>
             <div className="mt-5 flex items-center gap-5">
-              <Image src={site.producer.logo} alt={`${site.producer.name} 標誌`} width={site.producer.logoW} height={site.producer.logoH} className="h-14 w-auto object-contain" />
+              <Image src={site.producer.logoImg} alt={`${site.producer.name} 標誌`} width={site.producer.logoW} height={site.producer.logoH} className="h-14 w-auto object-contain" />
               <div>
                 <p className="text-lg font-bold">
                   {site.producer.name.replace(site.producer.nameEn, "").trim()}{" "}
@@ -87,7 +87,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-x mt-5">
+      <section aria-labelledby="io-h" className="container-x mt-24">
+        <SectionHeading id="io-h" eyebrow="Intuitive Observer" title="關於興意點" />
+        <div className="mt-8 grid max-w-3xl gap-5 text-[15px] leading-loose text-mist/90 sm:text-base md:text-[17px]">
+          <p className="reveal">
+            興意點（Intuitive Observer）由一群對校園活動策劃與執行充滿熱情的中興大學學生自主組成，為非隸屬學生會或校內社團的學生團隊。團隊以「從學生的觀察與想法出發，創造校園中的交流機會」為初衷，透過電影、文化體驗與互動活動，將學生關注的議題及生活經驗轉化為可共同參與的校園活動。
+          </p>
+          <p className="reveal">
+            自成立以來，團隊已成功與國際處合作籌辦四屆「興大國際星空電影節」，目前正在籌辦第五屆的活動，累積主題策展、影片授權洽談、跨單位協調、宣傳推廣及現場執行等實務經驗。活動除電影放映外，亦結合導演交流、市集與互動體驗，讓參與者透過多元形式接觸影像文化，並在觀影與交流中產生對話。其中，團隊曾邀請王小棣導演到校參與《魔法阿媽2》宣傳交流，並於活動前十一天確認出席後，完成相關流程安排、現場協調與宣傳發布，展現團隊的整合執行與臨場應變能力。
+          </p>
+          <p className="reveal">
+            延續電影節的籌辦經驗，興意點期望持續將學生的創意與執行能量投入校園公共活動，結合校內資源及不同領域的合作，創造更多兼具文化內容、學習機會與參與樂趣的校園體驗。
+          </p>
+        </div>
+      </section>
+
+      <section className="container-x mt-8">
         <div className="card reveal flex flex-wrap items-center justify-between gap-5 p-6">
           <div>
             <h3 className="text-lg font-bold">團隊成員</h3>

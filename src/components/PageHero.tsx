@@ -53,32 +53,27 @@ export default function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    // 與首頁一致：-mt-16 / pt-16 抵銷 sticky Header 高度，讓 Hero 佔滿整個視窗並垂直置中
-    <section className="relative -mt-16 mb-12 flex min-h-[100svh] items-center overflow-hidden pt-16 md:mb-16">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* 與首頁 Hero 相同：上方海軍藍 #1d3352，整片往下慢慢過渡到頁面的深藍黑 */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#1d3352_0%,#172b46_30%,#10213a_50%,#071a26_75%,#001218_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
-      </div>
-      <div className={`container-x relative w-full py-10 text-center ${ticket ? "short:py-4" : ""}`}>
+    // 一般頁首（非全螢幕 Hero）：只有首頁使用滿版 Hero，內頁標題區依內容高度排版
+    <section className="relative mb-10 overflow-hidden md:mb-14">
+      <div className={`container-x relative w-full pb-2 pt-10 md:pt-14 ${ticket ? "text-center" : ""}`}>
         <p className="eyebrow reveal-now">{eyebrow}</p>
         {ticket ? (
-          <div className="mt-6 short:mt-3">{ticket}</div>
+          <div className="mt-6">{ticket}</div>
         ) : (
-        <h1 className="reveal-now mt-4 font-serif text-[34px] font-black leading-tight tracking-wide md:text-[56px]" style={{ "--d": "60ms" } as React.CSSProperties}>
-          {title}
-        </h1>
+          <h1 className="reveal-now mt-3 font-serif text-[30px] font-black leading-tight tracking-wide md:text-[44px]" style={{ "--d": "60ms" } as React.CSSProperties}>
+            {title}
+          </h1>
         )}
         {summary && (
-        <p
-          className="reveal-now mx-auto mt-5 max-w-3xl text-[15px] leading-relaxed text-mist/90 sm:text-base md:text-[17px]"
-          style={{ "--d": "120ms" } as React.CSSProperties}
-        >
-          {typeof summary === "string" ? <Summary text={summary} /> : summary}
-        </p>
+          <p
+            className={`reveal-now mt-4 max-w-3xl text-[15px] leading-relaxed text-mist/90 sm:text-base md:text-[17px] ${ticket ? "mx-auto" : ""}`}
+            style={{ "--d": "120ms" } as React.CSSProperties}
+          >
+            {typeof summary === "string" ? <Summary text={summary} /> : summary}
+          </p>
         )}
         {children && (
-          <div className="reveal-now mx-auto mt-7 flex max-w-sm flex-col justify-center gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3" style={{ "--d": "180ms" } as React.CSSProperties}>
+          <div className={`reveal-now mt-6 flex max-w-sm flex-col gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3 ${ticket ? "mx-auto justify-center" : ""}`} style={{ "--d": "180ms" } as React.CSSProperties}>
             {children}
           </div>
         )}

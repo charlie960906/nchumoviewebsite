@@ -116,7 +116,7 @@ export default function Footer() {
                   const body = (
                     <>
                       <Image
-                        src={o.logo}
+                        src={o.logoImg}
                         alt=""
                         width={o.logoW}
                         height={o.logoH}

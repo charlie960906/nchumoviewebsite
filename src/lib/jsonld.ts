@@ -2,7 +2,6 @@ import { abs, site } from "./site";
 import { faqs } from "./content";
 import { iso, sessions, type Session } from "./schedule";
 import { programHref, type Program } from "./programs";
-import type { Staff } from "./staff";
 
 const place = {
   "@type": "Place",
@@ -160,31 +159,6 @@ export function programLd(p: Program) {
       : {}),
   }));
   return events.length === 1 ? events[0] : events;
-}
-
-export function staffLd(s: Staff) {
-  const url = abs(`/interactive/echoes/${s.id}`);
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: s.storyTitle,
-      author: { "@type": "Person", name: s.name, jobTitle: s.role },
-      articleBody: s.storyContent.replace(/\*\*/g, ""),
-      inLanguage: "zh-Hant-TW",
-      url,
-      mainEntityOfPage: url,
-      publisher: organizer,
-      isPartOf: { "@type": "CreativeWorkSeries", name: "波紋的音像 Echoes of Home" },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "MusicRecording",
-      name: s.songTitle,
-      byArtist: { "@type": "MusicGroup", name: s.songArtist },
-      ...(s.externalUrl ? { url: s.externalUrl } : {}),
-    },
-  ];
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {

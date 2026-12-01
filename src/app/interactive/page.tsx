@@ -9,7 +9,7 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "數位線上互動館｜波紋的音像、漂流詞、心理測驗",
-  description: "中興星空電影節線上互動館：在「波紋的音像」轉動黑膠圓環，抽出工作人員的歌與故事；抽一支漂流詞幸運籤；測驗你是《美國女孩》中的哪個角色；以及展區延伸的貼標籤與家的符號小遊戲。",
+  description: "中興星空電影節線上互動館：在「波紋的音像」翻找黑膠唱片櫃，取出關於「水」與「歸屬感」的歌與故事；抽一支漂流詞幸運籤；測驗你是《美國女孩》中的哪個角色；以及展區延伸的貼標籤與家的符號小遊戲。",
   path: "/interactive",
 });
 
@@ -28,7 +28,7 @@ export default function InteractivePage() {
         eyebrow="Online Pavilion"
         title="數位線上互動館"
         summary={`線上互動館是電影節的延伸展區，不必到現場也能參與。
-核心體驗「波紋的音像」收錄每位工作人員的一首歌與一篇故事；
+核心體驗「波紋的音像」收錄一首首歌與關於「水」和「歸屬感」的故事；
 另有漂流詞幸運籤、心理測驗，以及呼應現場四個展區的小遊戲。`}
       />
 
@@ -46,7 +46,7 @@ export default function InteractivePage() {
             <h2 className="mt-3 font-serif text-4xl font-bold md:text-5xl">波紋的音像</h2>
             <p className="eyebrow mt-2 !text-dim">Echoes of Home</p>
             <p className="mt-5 text-mist/90">
-              {staff.length} 位工作人員，各自選了一首歌、寫了一篇關於家與漂泊的故事。它們化成一圈懸浮的黑膠——轉動圓環，抽出一張，聽見某個人的情感波紋。
+              {staff.length} 張黑膠，每一張都是一首歌，加上一段與「水」和「歸屬感」有關的回憶。它們排在一座唱片櫃裡——翻找、取出一張，聽見某個人心裡的波紋。
             </p>
             <span className="btn btn-primary mt-7">
               開始轉動

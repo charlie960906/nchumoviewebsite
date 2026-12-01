@@ -1,12 +1,12 @@
 import { crewMember } from "@/lib/crew";
-import { accentOf, echoSubmissions } from "@/lib/echo-submissions";
+import { accentOf, echoSubmissions, spotifyTrackId } from "@/lib/echo-submissions";
 
 /**
  * 波紋的音像（Echoes of Home）— 黑膠資料（由繳交資料庫 + 團隊名單組合而成）。
  *
  * ★ 工作人員的歌與故事請填在 echo-submissions.ts，不要改這裡。
  *   這裡把每筆繳交和 crew.ts 的團隊名單合併：名字、組別自動帶入。
- * ★ 真實繳交少於 MIN_REAL 張時，圓環後面用下方 sampleStaff（示範黑膠）補滿，頁面會標示示範內容；
+ * ★ 真實繳交少於 MIN_REAL 張時，唱片櫃後面用下方 sampleStaff（示範黑膠）補滿，頁面會標示示範內容；
  *   繳交夠多之後示範黑膠自動消失。
  *
  * ⚠ 這個檔案會匯入 crew.ts（server-only），只能在伺服器端使用；
@@ -32,6 +32,14 @@ export type Staff = {
   storyContent: string;
   storyCover?: string;
   vinylCover?: string;
+  /** 專輯名稱（選填）；印在黑膠圓標下半圈，沒填時改印歌手 */
+  album?: string;
+  /** 一句最打動你的歌詞 */
+  lyric?: string;
+  /** 沒填故事標題，storyTitle 是自動用歌名產生的 */
+  storyTitleAuto?: boolean;
+  /** 專輯封面網址：vinylCover，或建置時由 withCovers() 從 Spotify 取得 */
+  cover?: string;
   accentColor: string;
   /** 合成環境音用的音階（Hz）；有 audioUrl 時不使用 */
   tones: number[];
@@ -43,9 +51,9 @@ export type Staff = {
   storyPending?: boolean;
 };
 
-export { spotifyTrackId } from "@/lib/echo-submissions";
+export { spotifyTrackId };
 
-/** 真實繳交少於這個數量時，用示範黑膠補滿圓環 */
+/** 真實繳交少於這個數量時，用示範黑膠補滿唱片櫃 */
 const MIN_REAL = 5;
 
 /** 沒有合成音階時，依配色輪流使用的預設音階 */
@@ -77,6 +85,9 @@ const realStaff: Staff[] = echoSubmissions.map((sub, i) => {
     storyPending: pending,
     storyCover: sub.storyCover,
     vinylCover: sub.vinylCover,
+    album: sub.album,
+    lyric: sub.lyric,
+    storyTitleAuto: !sub.storyTitle?.trim(),
     accentColor: accentOf(sub, i),
     tones: TONES[i % TONES.length],
   };
@@ -196,4 +207,28 @@ export const staff: Staff[] = [
 
 export const STAFF_IS_SAMPLE = staff.some((s) => s.sample);
 
-export const getStaff = (id: string) => staff.find((s) => s.id === id);
+
+/**
+ * 補上專輯封面：有 vinylCover 用它，否則以 Spotify oEmbed 取得封面（換成 640px 版本）。
+ * 在伺服器端（頁面）呼叫，結果快取一天；抓不到時 cover 留空，前端改用代表色生成的封面。
+ */
+export async function withCovers(list: Staff[]): Promise<Staff[]> {
+  return Promise.all(
+    list.map(async (s) => {
+      if (s.vinylCover) return { ...s, cover: s.vinylCover };
+      const id = spotifyTrackId(s);
+      if (!id) return s;
+      try {
+        const r = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${id}`, {
+          next: { revalidate: 86400 },
+        });
+        if (!r.ok) return s;
+        const j = (await r.json()) as { thumbnail_url?: string };
+        const url = j.thumbnail_url?.replace("ab67616d00001e02", "ab67616d0000b273");
+        return url ? { ...s, cover: url } : s;
+      } catch {
+        return s;
+      }
+    }),
+  );
+}

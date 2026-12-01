@@ -89,7 +89,7 @@ function ProgramCard({ p, tabbable, soon = false }: { p: Program; tabbable: bool
         )}
       </div>
       <div className="relative mt-4 border-b border-white/10 pb-3">
-        <h3 className="font-serif text-xl font-black">
+        <h3 className={p.kind === "film" ? "font-film text-xl" : "font-serif text-xl font-black"}>
           <Link href={programHref(p.slug)} tabIndex={tab} className="after:absolute after:inset-0 hover:text-glow">
             {p.kind === "film" ? `《${p.title}》` : p.title}
           </Link>
