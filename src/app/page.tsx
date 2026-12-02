@@ -14,8 +14,7 @@ import MerchPicker from "@/components/MerchPicker";
 import JsonLd from "@/components/JsonLd";
 import SectionHeading from "@/components/SectionHeading";
 import AsciiKoi from "@/components/AsciiKoi";
-import StatesScroll from "@/components/StatesScroll";
-import Echoes from "@/components/echoes/Echoes";
+import { DeferredEchoes, DeferredStatesScroll } from "@/components/HomeDeferred";
 import { staff, withCovers } from "@/lib/staff";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -97,7 +96,8 @@ export default async function Home() {
       </section>
 
       {/* ───────── 固 → 液 → 氣（捲動敘事） ───────── */}
-      <StatesScroll />
+      {/* 進站後才載入（HomeDeferred.tsx） */}
+      <DeferredStatesScroll />
 
       {/* ───────── 所有活動（跑馬燈） ───────── */}
       <section aria-labelledby="films-h" className="container-x mt-20 md:mt-28 lg:mt-32">
@@ -116,7 +116,7 @@ export default async function Home() {
           more={{ href: "/interactive/echoes", label: "前往黑膠互動館" }}
         />
         <div className="mt-8">
-          <Echoes staff={records} />
+          <DeferredEchoes staff={records} />
         </div>
       </section>
 

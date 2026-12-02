@@ -29,7 +29,8 @@ FONTS = [
     # 備用：大波浪圓體（font-round）
     ("Ripple Round", "pop-gothic-master/CJK TC/PopGothicCjkTc-Regular.ttf", "popgothic-400", "100 500", True),
     ("Ripple Round", "pop-gothic-master/CJK TC/PopGothicCjkTc-Bold.ttf", "popgothic-700", "600 900", True),
-    ("Ripple Display", "851MkPOP_101.ttf", "851mkpop", "100 900", True),
+    # 標題：源樣明體 TW Heavy（OFL；2026-12-02 依序由 851 マカポップ → 芫荽 → 源樣明體）
+    ("Ripple Display", "genyomin/GenYoMin2TW-H.otf", "genyomin-900", "100 900", True),
     ("Ripple Name", "ChenYuluoyan-2.0-Thin.ttf", "chenyuluoyan", "100 900", True),
     ("Ripple Hand", "MODI_mushin_2021_1104/mushin.otf", "mushin", "100 900", True),
     # cinecaption 授權不允許修改字形，但官網說明可以切子集與壓縮（2026-12-01 使用者確認）
@@ -40,6 +41,7 @@ FONTS = [
 
 LICENSES = {
     "OFL-GenYoGothic.txt": "genyog-font-master/SIL_Open_Font_License_1.1.txt",
+    "OFL-GenYoMin.txt": "genyomin/SIL_Open_Font_License_1.1.txt",
     "OFL-PopGothic.txt": "pop-gothic-master/SIL_Open_Font_License_1.1.txt",
     "OFL-Cubic11.txt": "Cubic-11-main/OFL.txt",
     "readme-mushin.txt": "MODI_mushin_2021_1104/readme.txt",

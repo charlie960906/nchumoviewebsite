@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { llmsAlternate } from "@/lib/seo";
@@ -85,10 +84,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`,
           }}
         />
-        {/* gtm.js（約 170 KB）等頁面載入完、主執行緒空閒時才載入，不和首屏搶頻寬與 CPU；事件會先排在 dataLayer 裡 */}
+        {/* gtm.js 跟頁面一起開始載入（async，不擋畫面），確保每次造訪都有記錄 */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        {/* Luma Checkout（站內彈窗訂閱活動提醒）等進站（Splash.tsx 的 site-entered）且主執行緒空閒時才載入，不和 Hero 搶頻寬 */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function g(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';document.head.appendChild(s)}function q(){'requestIdleCallback' in window?requestIdleCallback(g,{timeout:3000}):setTimeout(g,1500)}document.readyState==='complete'?q():addEventListener('load',q)})();`,
+            __html: `(function(){var w=window;function g(){var s=document.createElement('script');s.async=true;s.src='${site.luma.script}';document.head.appendChild(s)}function q(){'requestIdleCallback' in w?requestIdleCallback(g,{timeout:3000}):setTimeout(g,1500)}w.__entered?q():addEventListener('site-entered',q,{once:true})})();`,
           }}
         />
       </head>
@@ -120,8 +121,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RevealObserver />
         <TrackClicks />
         <JsonLd data={[organizationLd, producerLd, websiteLd]} />
-        {/* Luma Checkout：站內彈窗訂閱活動提醒，無需跳轉 */}
-        <Script id="luma-checkout" src={site.luma.script} strategy="lazyOnload" />
       </body>
     </html>
   );

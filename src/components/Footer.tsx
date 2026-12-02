@@ -33,7 +33,7 @@ export default function Footer() {
           </h2>
           <p className="mt-4 text-sm font-medium text-moon">{site.shortName}</p>
           <p className="mt-1 font-mono text-xs tracking-[0.24em] text-dim">NCHU FILM FESTIVAL {site.year}</p>
-          <p className="mt-5 max-w-xs text-sm leading-7 text-mist">{site.tagline}</p>
+          <p className="mt-5 max-w-xs font-name text-base leading-7 text-mist">{site.tagline}</p>
 
           <dl className="mt-6 grid gap-2 text-sm">
             <div className="flex gap-3">

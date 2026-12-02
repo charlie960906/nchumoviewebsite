@@ -1,4 +1,7 @@
+"use client";
+
 import type { Staff } from "@/lib/staff";
+import { useEntered } from "@/lib/entered";
 
 /** 封面與黑膠用到的欄位（前端只需要這些） */
 export type RecordInfo = Pick<Staff, "id" | "name" | "songTitle" | "songArtist" | "album" | "cover" | "accentColor">;
@@ -44,6 +47,7 @@ export function Vinyl({ s, spinning = false, className = "" }: { s: RecordInfo; 
   const top = clip(s.songTitle, 12);
   const bottom = clip(s.album ?? s.songArtist, 14);
   const uid = `v-${s.id}`;
+  const entered = useEntered();
   return (
     <span
       aria-hidden
@@ -64,7 +68,8 @@ export function Vinyl({ s, spinning = false, className = "" }: { s: RecordInfo; 
           </clipPath>
         </defs>
         <circle cx="50" cy="50" r="25" fill={s.accentColor} />
-        {s.cover && (
+        {/* SVG 的 <image> 不能 lazy，會在開場時就下載；等進站後再放上去 */}
+        {s.cover && entered && (
           <image href={s.cover} x="25" y="25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${uid}-c)`} opacity="0.55" />
         )}
         <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(248,250,252,.45)" strokeWidth="0.4" />

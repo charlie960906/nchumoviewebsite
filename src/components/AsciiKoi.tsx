@@ -366,7 +366,11 @@ export default function AsciiKoi({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d");
     const off = document.createElement("canvas");
     const octx = off.getContext("2d", { willReadFrequently: true });
-    if (!ctx || !octx) return;
+    if (!ctx || !octx) {
+      // 畫不出魚也要放行載入閘門，不讓使用者卡在開場畫面
+      window.dispatchEvent(new Event("koi-ready"));
+      return;
+    }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // 告訴 <head> 的載入閘門：魚已經畫出第一格（Splash.tsx）

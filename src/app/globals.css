@@ -34,7 +34,7 @@
   --font-sans: var(--font-inter), "Ripple Body", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   /* 備用：大波浪圓體 */
   --font-round: "Ripple Round", "Ripple Body", sans-serif;
-  /* 標題：851 マカポップ（缺字時退回源樣黑體）；全站 font-serif 的標題都會套用 */
+  /* 標題：源樣明體 TW Heavy（缺字時退回源樣黑體）；全站 font-serif 的標題都會套用 */
   --font-serif: "Ripple Display", "Ripple Body", "Songti TC", "PMingLiU", serif;
   --font-display: var(--font-serif);
   /* 人名、詩句、導演引言：辰宇落雁體 Thin */
@@ -357,6 +357,9 @@ body { transition: opacity 380ms ease; }
 html.preparing body { opacity: 0; }
 /* 閘門開啟前不播 Hero 進場，開啟後才從頭播放 */
 html.preparing .reveal-now, html.splashing .reveal-now { animation: none; opacity: 0; }
+/* 首頁進站前先不下載電影字幕體（只用在下方節目跑馬燈），頻寬留給 Hero；進站後才換回來。
+   電影內頁的片名是首屏，所以只限有魚的首頁 */
+html.gate:has([data-koi]) { --font-film: "Ripple Body", sans-serif; }
 
 /* ───────── 首次進站加載畫面（Splash.tsx） ───────── */
 /* 預設顯示（第一次繪製就是加載畫面）；看過的工作階段由 head script 加 .no-splash 隱藏 */

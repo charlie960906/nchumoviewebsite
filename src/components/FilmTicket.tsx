@@ -446,7 +446,7 @@ export default function FilmTicket({
                   {schedule}
                 </div>
 
-                <p className="font-serif text-xs tracking-[0.25em] text-[#4e5d80] sm:text-sm md:text-base md:tracking-[0.3em]">{site.tagline}</p>
+                <p className="font-name text-sm tracking-[0.25em] text-[#4e5d80] sm:text-base md:text-lg md:tracking-[0.3em]">{site.tagline}</p>
 
                 {stamp("hidden md:grid md:bottom-8 md:right-8 md:size-28")}
               </div>
