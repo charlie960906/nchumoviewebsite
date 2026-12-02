@@ -1,4 +1,5 @@
 import { abs, site } from "./site";
+import { THEME } from "./theme";
 import { faqs } from "./content";
 import { iso, sessions, type Session } from "./schedule";
 import { programHref, type Program } from "./programs";
@@ -64,7 +65,8 @@ export const websiteLd = {
   "@type": "WebSite",
   "@id": abs("/#website"),
   name: site.fullName,
-  alternateName: [site.shortName, site.nameEn],
+  // 使用者常用的搜尋說法也列為別名，讓 Google 把它們都對應到本站首頁
+  alternateName: [site.shortName, "中興電影節", THEME, site.nameEn],
   description: site.description,
   url: abs("/"),
   inLanguage: "zh-Hant-TW",
@@ -90,7 +92,7 @@ export const festivalLd = {
   "@type": "Festival",
   "@id": abs("/#festival"),
   name: site.fullName,
-  alternateName: [site.shortName, "中興星光電影節", site.nameEn],
+  alternateName: [site.shortName, "中興電影節", "中興星光電影節", THEME, site.nameEn],
   description: site.description,
   startDate: site.start,
   endDate: site.end,
@@ -165,7 +167,8 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "首頁", path: "/" }, ...items].map((it, i) => ({
+    // 根節點用品牌名，搜尋結果的麵包屑會顯示「中興星空電影節 › 子頁」，讓子頁明確隸屬首頁
+    itemListElement: [{ name: site.shortName, path: "/" }, ...items].map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
