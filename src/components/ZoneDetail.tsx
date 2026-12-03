@@ -4,22 +4,14 @@ import { type Zone, zoneName, zonePath, zones } from "@/lib/zones";
 import SectionHeading from "@/components/SectionHeading";
 import LumaButton from "@/components/LumaButton";
 
-/** 展區完整內容。開發者預覽 /themes/[zone]/dev 使用；公開頁 /themes/[zone] 完工前顯示 ZoneBuilding */
+/** 展區頁完整內容（/themes/[zone]） */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-export default function ZoneDetail({ z, dev = false }: { z: Zone; dev?: boolean }) {
+export default function ZoneDetail({ z }: { z: Zone }) {
   const other = zones.find((x) => x.slug !== z.slug)!;
 
   return (
     <>
-      {dev && (
-        <p role="note" className="container-x pt-24">
-          <span className="card block !border-warn/40 p-4 text-sm text-amber-200">
-            <strong>開發者預覽</strong>：一般訪客目前看到的是「施工中」畫面。網址請勿外流。
-          </span>
-        </p>
-      )}
-
       {/* 頁首：以展區代表色取代共用 PageHero 的藍色波紋 */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -109,7 +101,7 @@ export default function ZoneDetail({ z, dev = false }: { z: Zone; dev?: boolean 
         </h2>
         <div className="grid gap-5 md:grid-cols-2">
           <Link
-            href={`${zonePath(other)}${dev ? "/dev" : ""}`}
+            href={zonePath(other)}
             className="card reveal group flex items-center gap-5 p-6 transition-colors hover:border-[color:var(--zone)] md:p-8"
             style={{ "--zone": `${other.color}99` } as React.CSSProperties}
           >

@@ -16,7 +16,7 @@ const slots = [
   { x: 20, y: 50 },
 ];
 
-/** 展區「佗」互動小遊戲：從 12 個符號中挑 4 個，拼出自己的「家」。 */
+/** 展區「佇」互動小遊戲：從 12 個符號中挑 4 個，拼出自己的「家」。 */
 export default function HomeSymbols() {
   const [picked, setPicked] = useState<string[]>([]);
 
@@ -52,7 +52,7 @@ export default function HomeSymbols() {
             />
           ))}
           <span aria-hidden className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-5xl font-bold text-moon/90">
-            佗
+            佇
           </span>
           <AnimatePresence>
             {chosen.map((c, i) => (
@@ -83,7 +83,7 @@ export default function HomeSymbols() {
                     kicker: "拼湊家的符號",
                     emoji: chosen.map((c) => c.glyph),
                     lines: ["我的家，是", ...chosen.map((c) => c.label)],
-                    sub: "展區「佗」— 涯：家與土地認同",
+                    sub: "展區「佇」— 涯：家與土地認同",
                     accent: "#10B981",
                   }}
                 />

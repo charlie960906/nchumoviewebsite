@@ -5,12 +5,9 @@ import { THEME } from "@/lib/theme";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { getZone, zoneName, zonePath, zones } from "@/lib/zones";
 import JsonLd from "@/components/JsonLd";
-import ZoneBuilding from "@/components/ZoneBuilding";
+import ZoneDetail from "@/components/ZoneDetail";
 
-/**
- * 展區頁目前還在施工：一般訪客看到「喀拉喀拉敲出來中」的畫面（ZoneBuilding）。
- * 完整內容請到 /themes/[zone]/dev 預覽；完工後把 <ZoneBuilding> 換成 <ZoneDetail z={z} /> 即可上線。
- */
+/** 展區頁：/themes/siu（泅）、/themes/gia（涯） */
 type Props = { params: Promise<{ zone: string }> };
 
 export const dynamicParams = false;
@@ -34,7 +31,7 @@ export default async function ZonePage({ params }: Props) {
           { name: zoneName(z), path: zonePath(z) },
         ])}
       />
-      <ZoneBuilding z={z} />
+      <ZoneDetail z={z} />
     </>
   );
 }

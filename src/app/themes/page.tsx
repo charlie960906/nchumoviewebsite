@@ -11,7 +11,7 @@ import StoryJourney from "@/components/StoryJourney";
 
 export const metadata: Metadata = pageMeta({
   title: "策展理念",
-  description: `「${THEME}」策展理念：展區「泅 Siû」談親情與友情（傍、佮），展區「涯 Giâ」談家與土地認同（佇、佗），以水的固、液、氣三態串起從提問到抵達的敘事。`,
+  description: `「${THEME}」策展理念：展區「泅 Siû」談親情與友情（傍、佮），展區「涯 Giâ」談家與土地認同（佗、佇），以水的固、液、氣三態串起從提問到抵達的敘事。`,
   path: "/themes",
 });
 
@@ -72,7 +72,7 @@ const FORMATS = [
   {
     name: "概念展區",
     char: "沝",
-    body: "互動式概念展區以「人」與「地」作為兩道探問的起點，並從「泅」與「涯」延伸四種歸屬的面向。「泅」取自人在水中游動的姿態，既是向前探索，也是載浮載沉的徘徊，映照親情與友情之間親密、依附、拉扯與疏離的複雜關係；「涯」則指向邊際與界線，將家、身份與土地認同納入討論，思忖人如何在不同的疆界、記憶與文化之間，尋找能夠安放自身的位置。",
+    body: "互動式概念展區以「地」與「人」作為兩道探問的起點，以一滴水的旅程串起四個人字旁的台語字「佗？佇。傍？佮～」。「涯」指向邊際與界線，對應水的「固」態：水滴落到土地上，問自己身在何方，再聚成河、長出歸屬，將家、身份與土地認同納入討論；「泅」取自人在水中游動的姿態，對應水的「氣」態：水滴隨河流動、彼此碰撞依傍，最後在出海口離散又結合，映照親情與友情之間親密、依附、拉扯與疏離的複雜關係。",
   },
   {
     name: "星空市集",
@@ -87,7 +87,44 @@ const FORMATS = [
   {
     name: "沉浸體驗",
     char: "泱",
-    body: "以固、液、氣作為敘事的三種狀態，將歸屬的感知拆解為停留、流動與滲透。我們都在陌生的水域裡反覆尋找方向；而當一切經歷沉澱、消散，又以另一種形態回到生命之中，才發現所謂的歸屬，從來不只存在於抵達的那一刻。觀眾不被安置於單一的展演空間，而是散落在互動展區與市集之間，牽引出不同的記憶與扣問，並成為故事本身。",
+    body: "以固、液、氣作為敘事的三種狀態，將歸屬的感知拆解為停留、流動與滲透：「固」是落腳的涯，「液」是匯流的星場，「氣」是關係裡的泅。我們都在陌生的水域裡反覆尋找方向；而當一切經歷沉澱、消散，又以另一種形態回到生命之中，才發現所謂的歸屬，從來不只存在於抵達的那一刻。觀眾不被安置於單一的展演空間，而是散落在互動展區與市集之間，牽引出不同的記憶與扣問，並成為故事本身。",
+  },
+];
+
+/** 一滴水的旅程：三態 × 場域 × 四字（佗？佇。傍？佮～） */
+const JOURNEY = [
+  {
+    state: "固",
+    en: "Solid",
+    place: "涯 Giâ",
+    href: "/themes/gia",
+    title: "留在原地",
+    body: "「涯」是水的邊界，也是天涯。水落到土地上，被承接、停住、慢慢凝聚；人也是在一片土地上，才開始有了形狀。這一段談家、身份與土地認同。",
+    steps: [
+      { n: "①", char: "佗", mark: "？", roman: "tó", gloss: "哪裡", lead: "水滴落到土地上", text: "一滴水從天而降，落在陌生的土地上。就像人來到這個世界，落地的那一刻，心裡最先浮出的是一句：「我佇佗位？」我身在何方，從哪裡來，又該往哪裡去？" },
+      { n: "②", char: "佇", mark: "。", roman: "tī", gloss: "在、停留", lead: "水滴聚成河，形成歸屬感", text: "水滴越來越多，與土地相遇、與彼此相連，匯聚成一條河。人和一片土地、一群人產生連結，便長出歸屬。問號落成了句點：我在這裡。" },
+    ],
+  },
+  {
+    state: "液",
+    en: "Liquid",
+    place: "星場",
+    href: "/program",
+    title: "開始流動",
+    body: "河流成形，水開始流動。星場位在兩個展區之間，星空下的放映、市集與演出，讓原本各自流動的人群在此交會。電影是平靜的水面，觀者與創作者的情感交會時，漣漪一圈圈推開，也碰到了另一個人的漣漪。",
+    steps: [],
+  },
+  {
+    state: "氣",
+    en: "Gas",
+    place: "泅 Siû",
+    href: "/themes/siu",
+    title: "無所不在",
+    body: "「泅」是台語的游泳。在關係的水裡，我們都還在學怎麼換氣。關係像水氣，看不見，卻滲進每一次呼吸。這一段談親情與友情。",
+    steps: [
+      { n: "③", char: "傍", mark: "？", roman: "pn̄g", gloss: "倚靠、依傍", lead: "人群（水滴）流動的過程", text: "河會流，水滴也跟著移動，彼此碰撞、推擠，有時相互依傍，有時又被沖散。我能倚靠誰？又被誰倚靠？這一次問的不是土地，而是人。" },
+      { n: "④", char: "佮", mark: "～", roman: "kah", gloss: "和、與", lead: "匯聚、離開、結合", text: "河流奔向出海口，有的水滴流向遠方，有的留了下來，就像人與人之間的離合。這不是結算，而是另一個開始：水蒸散成氣，終會凝成下一滴雨。我們佮彼此交織出來的，就是歸宿。" },
+    ],
   },
 ];
 
@@ -253,10 +290,57 @@ export default function ThemesPage() {
         </ol>
       </section>
 
+      <section aria-labelledby="journey-h" className="container-x mt-24 md:mt-28">
+        <SectionHeading id="journey-h" index={6} eyebrow="A Drop's Journey" title="一滴水的旅程：佗？佇。傍？佮～" />
+        <div className="mt-6 max-w-3xl space-y-4 text-mist/90">
+          <p className="reveal">
+            一滴水落到土地上，問自己身在何方；與其他水滴匯聚成河，生出歸屬；隨河流動，與他人碰撞、依傍；最後在出海口離散又結合，化為水氣，再落成下一滴雨。
+          </p>
+          <p className="reveal">
+            水有三種形態，歸屬也是。四個人字旁的台語字，把這段旅程寫成人的故事：從一個問號開始，經過一個句點、另一個問號，最後停在一道沒有寫完的波浪號。
+          </p>
+        </div>
+        <ol className="mt-10 divide-y divide-white/10 border-y border-white/10">
+          {JOURNEY.map((j, i) => (
+            <li key={j.state} className="reveal grid gap-6 py-10 md:grid-cols-[10rem_1fr] md:gap-10" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
+              <div className="flex items-baseline gap-4 md:block">
+                <span aria-hidden className="font-serif text-6xl font-black leading-none text-moon md:text-7xl">{j.state}</span>
+                <p className="font-serif text-xl font-bold tracking-wide text-glow md:mt-5">
+                  <span className="sr-only">{j.state}（{j.en}）：</span>
+                  <Link href={j.href} className="underline-offset-4 hover:underline">{j.place}</Link>
+                </p>
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-black tracking-wide text-moon">{j.title}</h3>
+                <p className="mt-3 leading-loose text-mist/90">{j.body}</p>
+                {j.steps.length > 0 && (
+                  <ol className="mt-6 grid gap-6 md:grid-cols-2">
+                    {j.steps.map((s) => (
+                      <li key={s.char} className="border-l-2 border-glow/50 pl-5">
+                        <p className="flex items-baseline gap-3">
+                          <span aria-hidden className="text-sm text-glow">{s.n}</span>
+                          <span className="font-serif text-4xl font-black text-moon">
+                            {s.char}
+                            <span className="text-glow">{s.mark}</span>
+                          </span>
+                          <span className="text-sm text-mist/80">{s.roman}・{s.gloss}</span>
+                        </p>
+                        <p className="mt-2 font-serif text-lg text-glow">{s.lead}</p>
+                        <p className="mt-2 leading-loose text-mist/90">{s.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="story-h" className="mt-24 md:mt-28">
         <div className="container-x">
-          <SectionHeading id="story-h" index={6} eyebrow="Three States" title="沉浸式三態故事線：固 → 液 → 氣" />
-          <p className="reveal mt-4 max-w-2xl text-mist/90">從一滴水「泱」開始，經過固、液、氣，最後落成「泅」與「涯」兩個展區。水有三種形態，歸屬也是。整個電影節——從網站到現場——都沿著這條線走。</p>
+          <SectionHeading id="story-h" index={7} eyebrow="Three States" title="沉浸式三態故事線：固 → 液 → 氣" />
+          <p className="reveal mt-4 max-w-2xl text-mist/90">從一滴水「泱」開始，經過固、液、氣，最後落成「涯」與「泅」兩個展區。水有三種形態，歸屬也是。整個電影節——從網站到現場——都沿著這條線走。</p>
         </div>
         {/* 完整版：往下捲、鏡頭沿著水的旅程往右走（首頁 StatesScroll 為簡化版） */}
         <StoryJourney labelledBy="story-h" />

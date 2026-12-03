@@ -80,7 +80,7 @@ export default function MapEmbed({ tall = false }: { tall?: boolean }) {
             <MapIcon aria-hidden size={40} className="mx-auto text-glow" />
             <p className="mt-4 font-serif text-xl font-bold">場地互動地圖</p>
             <p className="mx-auto mt-2 max-w-sm text-sm text-dim">
-              可切換 3D／2D 檢視，查看 22 個市集攤位、草地表演區、放映區與「傍、佮、佇、佗」四個展區的位置。
+              可切換 3D／2D 檢視，查看 22 個市集攤位、草地表演區、放映區與「佗、佇、傍、佮」四個展區的位置。
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <button type="button" className="btn btn-primary" onClick={() => start()}>
