@@ -17,25 +17,25 @@ const states: StateItem[] = [
     key: "固",
     en: "Solid",
     title: "留在原地的",
-    text: "穩定、沉靜，如家與土地。時刻表、地圖與到場資訊，是你隨時可以回來確認的岸。",
-    href: "/program",
-    cta: "看時間表",
+    text: "一滴水落到土地上，先打上一個問號「佗？」\n住下、生活之後，才確定歸屬，落成句點「佇。」。",
+    href: "/themes/gia",
+    cta: "走進展區「涯」：家與土地的認同",
   },
   {
     key: "液",
     en: "Liquid",
     title: "流動著的",
-    text: "水滴匯流成河，人群在星場交會。兩大展區「涯」與「泅」，從「佗？」一路流向「佮～」。",
-    href: "/themes",
-    cta: "走進展區",
+    text: "水滲成地下水、流進河川，人群在星場交會。\n星空下的放映、市集與演出，是所有水滴匯流的地方。",
+    href: "/program",
+    cta: "看時間表",
   },
   {
     key: "氣",
     en: "Gas",
     title: "看不見的",
-    text: "無形卻滲透生活的情感共鳴。在線上互動館抽一張黑膠，聽一個人的歌與故事。",
-    href: "/interactive",
-    cta: "進入互動館",
+    text: "和其他水滴一起往下游，在分岔口做出選擇「傍？」\n游到出海口，帶著勇氣出海，也知道隨時能回來「佮～」。",
+    href: "/themes/siu",
+    cta: "走進展區「泅」：親情與友情",
   },
 ];
 
@@ -335,7 +335,7 @@ export default function StatesScroll({
                     className={`[grid-area:1/1] ${on ? "" : "pointer-events-none"}`}
                   >
                     <h3 className="mt-4 text-2xl font-bold md:mt-6 md:text-3xl">{it.title}</h3>
-                    <p className="mt-3 max-w-md text-[15px] leading-[1.9] text-mist/85 md:text-base">{it.text}</p>
+                    <p className="mt-3 max-w-md whitespace-pre-line text-[15px] leading-[1.9] text-mist/85 md:text-base">{it.text}</p>
                     {it.href && (
                       <Link
                         href={it.href}

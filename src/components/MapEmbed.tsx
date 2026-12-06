@@ -14,7 +14,7 @@ type Status = "idle" | "loading" | "ready" | "error";
  * 為了不拖慢首屏與低階裝置，預設只顯示佔位卡片，使用者點擊後才載入地圖；
  * 載入期間顯示「載入中」過場，等場景畫出第一個畫面後再淡出。
  */
-export default function MapEmbed({ tall = false }: { tall?: boolean }) {
+export default function MapEmbed({ tall = false, heightClass }: { tall?: boolean; heightClass?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [attempt, setAttempt] = useState(0);
   const [expand, setExpand] = useState(false);
@@ -29,7 +29,7 @@ export default function MapEmbed({ tall = false }: { tall?: boolean }) {
   const showOverlay = status === "loading" || status === "error";
 
   return (
-    <div className={`card relative overflow-hidden bg-night ${tall ? "h-[70vh] min-h-[480px]" : "h-[480px] md:h-[580px]"}`}>
+    <div className={`card relative overflow-hidden bg-night ${heightClass ?? (tall ? "h-[70vh] min-h-[480px]" : "h-[480px] md:h-[580px]")}`}>
       {active && status !== "error" && (
         <div className={`absolute inset-0 transition-opacity duration-700 ${status === "ready" ? "opacity-100" : "opacity-0"}`}>
           <VenueMap

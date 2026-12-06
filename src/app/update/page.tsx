@@ -14,6 +14,12 @@ export const metadata: Metadata = pageMeta({
 
 const updates = [
   {
+    date: "12/06 21:41",
+    version: "Beta2026.12.06.19",
+    summary:
+      "新增「文章專欄」，可在站內閱讀電影分析與策展論述全文（含目錄與分享），首頁加入最新文章；首頁前導短片預留區換成中興鵝攝影師，結尾改為電影票樣式的倒數；FAQ 播完最後一題會回到第一題；策展理念與兩大展區頁整理內容後，暫時改為「施工中」。",
+  },
+  {
     date: "12/03 19:10",
     version: "Beta2026.12.03.18",
     summary:

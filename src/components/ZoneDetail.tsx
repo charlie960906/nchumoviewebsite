@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { type Zone, zoneName, zonePath, zones } from "@/lib/zones";
+import { type Zone, type ZoneRoom, zoneName } from "@/lib/zones";
 import SectionHeading from "@/components/SectionHeading";
 import LumaButton from "@/components/LumaButton";
+import RoomPassage from "@/components/RoomPassage";
 
 /** 展區頁完整內容（/themes/[zone]） */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function ZoneDetail({ z }: { z: Zone }) {
-  const other = zones.find((x) => x.slug !== z.slug)!;
 
   return (
     <>
@@ -85,9 +85,14 @@ export default function ZoneDetail({ z }: { z: Zone }) {
                   </div>
                   <h3 className="mt-4 font-serif text-2xl font-bold md:text-[28px]">展區「{r.char}」</h3>
                   <p className="mt-4 flex-1 text-mist/90">{r.desc}</p>
-                  <Link href={r.action.href} className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-bold text-glow hover:underline">
-                    {r.action.label} <ArrowRight aria-hidden size={15} />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    <a href={`#${r.id}-plan`} className="inline-flex items-center gap-1.5 text-sm font-bold hover:underline" style={{ color: z.color }}>
+                      看空間規劃與展品 <ArrowRight aria-hidden size={15} className="rotate-90" />
+                    </a>
+                    <Link href={r.action.href} className="inline-flex items-center gap-1.5 text-sm font-bold text-glow hover:underline">
+                      {r.action.label} <ArrowRight aria-hidden size={15} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             </li>
@@ -95,38 +100,86 @@ export default function ZoneDetail({ z }: { z: Zone }) {
         </ol>
       </section>
 
-      <section aria-labelledby="next-h" className="container-x mt-20">
-        <h2 id="next-h" className="sr-only">
-          繼續逛
-        </h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          <Link
-            href={zonePath(other)}
-            className="card reveal group flex items-center gap-5 p-6 transition-colors hover:border-[color:var(--zone)] md:p-8"
-            style={{ "--zone": `${other.color}99` } as React.CSSProperties}
-          >
-            <span aria-hidden className="font-serif text-7xl font-bold leading-none" style={{ color: other.color }}>
-              {other.char}
-            </span>
-            <span>
-              <span className="block text-xs tracking-widest text-dim">另一個展區</span>
-              <span className="mt-1 block font-serif text-xl font-bold">
-                {zoneName(other)}｜{other.subtitle}
-              </span>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-glow group-hover:underline">
-                前往 <ArrowRight aria-hidden size={15} />
-              </span>
-            </span>
-          </Link>
-          <div className="card reveal flex flex-col justify-center p-6 md:p-8" style={d(100)}>
-            <h3 className="font-serif text-xl font-bold">親自走一趟展區</h3>
-            <p className="mt-1 text-sm text-dim">3/19（五）15:00、3/20（六）14:00 起開放，免費入場。</p>
-            <Link href="/themes" className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-bold text-glow hover:underline">
-              <ArrowLeft aria-hidden size={15} /> 回展區介紹
-            </Link>
+      <RoomProposalSection z={z} r={z.rooms[0]} index={0} />
+      {/* 兩個空間之間的過場：從第一個空間走進第二個空間 */}
+      <RoomPassage z={z} />
+      <RoomProposalSection z={z} r={z.rooms[1]} index={1} />
+    </>
+  );
+}
+
+/** 單一空間的提案內容：概念、參展動線、展品、裝飾 */
+function RoomProposalSection({ z, r, index }: { z: Zone; r: ZoneRoom; index: number }) {
+  const p = r.proposal;
+  const hid = `${r.id}-plan-h`;
+  return (
+    <section id={`${r.id}-plan`} aria-labelledby={hid} className="container-x mt-24 scroll-mt-24 md:mt-28">
+      <div className="flex items-end gap-5">
+        <span aria-hidden className="font-serif text-[72px] font-bold leading-none md:text-[96px]" style={{ color: z.color }}>
+          {r.char}
+        </span>
+        <div className="pb-1">
+          <p className="eyebrow" style={{ color: z.color }}>
+            Space {index + 1} · {r.roman}
+          </p>
+          <h2 id={hid} className="mt-1 font-serif text-[28px] font-bold tracking-wide md:text-[36px]">
+            空間「{r.char}」的規劃
+          </h2>
+        </div>
+      </div>
+      <p className="reveal mt-6 max-w-3xl font-serif text-xl leading-relaxed text-moon md:text-2xl">{p.tagline}</p>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div>
+          <h3 className="text-xs font-bold tracking-[0.2em] text-dim">CONCEPT・展區概念</h3>
+          <div className="mt-4 space-y-4 leading-loose text-mist/90">
+            {p.concept.map((para, k) => (
+              <p key={k} className="reveal" style={d(k * 60)}>
+                {para}
+              </p>
+            ))}
           </div>
         </div>
-      </section>
-    </>
+
+        <div className="flex flex-col gap-10">
+          <div>
+            <h3 className="text-xs font-bold tracking-[0.2em] text-dim">ROUTE・參展動線</h3>
+            <ol className="mt-4 space-y-3">
+              {p.route.map((step, k) => (
+                <li key={k} className="reveal flex gap-4" style={d(k * 50)}>
+                  <span
+                    aria-hidden
+                    className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border font-mono text-xs"
+                    style={{ borderColor: `${z.color}80`, color: z.color }}
+                  >
+                    {k + 1}
+                  </span>
+                  <span className="text-mist/90">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h3 className="mt-14 text-xs font-bold tracking-[0.2em] text-dim">EXHIBITS・展品</h3>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {p.exhibits.map((ex, k) => (
+          <li key={ex.name} className="card reveal p-5 md:p-6" style={d(k * 60)}>
+            <h4 className="font-serif text-lg font-bold" style={{ color: z.color }}>
+              {ex.name}
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-mist/90">{ex.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      {p.decor && p.decor.length > 0 && (
+        <p className="reveal mt-6 text-sm text-dim">
+          <span className="mr-2 font-bold tracking-widest">空間佈置</span>
+          {p.decor.join("・")}
+        </p>
+      )}
+    </section>
   );
 }

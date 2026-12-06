@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Bus, Car, Clapperboard, MapPin, TrainFront } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bus, Car, MapPin, TrainFront } from "lucide-react";
 import { site } from "@/lib/site";
 import { THEME, THEME_CHAR } from "@/lib/theme";
 import { comingSoonFilms, programs } from "@/lib/programs";
@@ -16,6 +16,9 @@ import SectionHeading from "@/components/SectionHeading";
 import AsciiKoi from "@/components/AsciiKoi";
 import { DeferredEchoes, DeferredStatesScroll } from "@/components/HomeDeferred";
 import { staff, withCovers } from "@/lib/staff";
+import { articles } from "@/lib/articles";
+import FeaturedArticle from "@/components/FeaturedArticle";
+import GooseCamera from "@/components/GooseCamera";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
@@ -75,17 +78,32 @@ export default async function Home() {
                 何從歸屬？
               </h2>
             </div>
-            <div className="text-[17px] leading-[2] text-mist md:text-lg">
-              <blockquote className="prose-poem reveal text-xl leading-[1.9] text-moon md:text-2xl" style={d(100)}>
-                <p>願你在漂泊裡仍能晤見流光，在水紋最深層之處，緩慢形成抵達的眼角……</p>
-                <p className="mt-2">以生命為定點，歪扭地繪出一圈圈沒有終點的尋途，落腳於一陣陣深淺互織的漣漪。</p>
-              </blockquote>
-              <p className="reveal mt-6" style={d(160)}>
-                主題「{THEME}」取台語「水泱 tsuí-iann」之意。電影是平靜的水面，因為觀者與創作者的情感交會，光影層疊出前行的路。水滴墜落、漣漪擴散，像人在異鄉與家鄉之間摸索方向、尋覓歸屬的流動歷程。
+            <blockquote className="prose-poem reveal text-xl leading-[1.9] text-moon md:text-2xl" style={d(100)}>
+              <p>
+                願你在漂泊裡仍能晤見流光，
+                <br />
+                在水紋最深層之處，緩慢形成抵達的眼角……
+              </p>
+              <p className="mt-2">
+                以生命為定點，
+                <br />
+                歪扭地繪出一圈圈沒有終點的尋途，
+                <br />
+                落腳於一陣陣深淺互織的漣漪。
+              </p>
+            </blockquote>
+            {/* 說明橫跨兩欄，一長條；桌機連結靠右 */}
+            <div className="border-t border-white/10 pt-8 text-[17px] leading-[2] text-mist md:text-lg lg:col-span-2 lg:flex lg:items-end lg:justify-between lg:gap-16">
+              <p className="reveal" style={d(160)}>
+                主題「{THEME}」取台語「水泱 tsuí-iann」之意。
+                <br />
+                電影是平靜的水面，因為觀者與創作者的情感交會，光影層疊出前行的路。
+                <br />
+                水滴墜落、漣漪擴散，像人在異鄉與家鄉之間摸索方向、尋覓歸屬的流動歷程。
               </p>
               <Link
                 href="/themes"
-                className="reveal mt-6 inline-flex min-h-11 items-center gap-1.5 border-b-2 border-glow font-bold text-glow hover:border-moon hover:text-moon"
+                className="reveal mt-6 inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 border-glow font-bold text-glow hover:border-moon hover:text-moon lg:mt-0"
                 style={d(200)}
               >
                 閱讀策展理念 <ArrowRight aria-hidden size={17} />
@@ -106,11 +124,19 @@ export default async function Home() {
         <ProgramMarquee programs={programs} placeholders={comingSoonFilms} reflection />
       </section>
 
+      {/* ───────── 最新文章（IG 電影分析、策展論述） ───────── */}
+      <section aria-labelledby="articles-h" className="container-x mt-20 md:mt-28 lg:mt-32">
+        <SectionHeading id="articles-h" index={4} eyebrow="Articles" title="文章專欄" more={{ href: "/articles", label: "閱讀全部文章" }} />
+        <div className="mt-8">
+          <FeaturedArticle article={articles[0]} />
+        </div>
+      </section>
+
       {/* ───────── 波紋的音像（黑膠唱片櫃） ───────── */}
       <section aria-labelledby="echoes-h" className="container-x mt-20 md:mt-28 lg:mt-32">
         <SectionHeading
           id="echoes-h"
-          index={4}
+          index={5}
           eyebrow="Echoes of Home"
           title="波紋的音像"
           more={{ href: "/interactive/echoes", label: "前往黑膠互動館" }}
@@ -122,8 +148,9 @@ export default async function Home() {
 
       {/* ───────── 前導短片 ───────── */}
       <section aria-labelledby="trailer-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="trailer-h" index={5} eyebrow="Trailer" title="前導短片" />
-        <div className="card reveal relative mt-8 aspect-video overflow-hidden">
+        <SectionHeading id="trailer-h" index={6} eyebrow="Trailer" title="前導短片" />
+        {/* 寬度與版面同寬；高度最多 16:9，但不超過視窗高度扣掉導覽列與標題，讓標題＋格子在一個畫面內看得完 */}
+        <div className="card reveal relative mt-8 aspect-video max-h-[calc(100svh-17rem)] w-full overflow-hidden [container-type:size]">
           {site.trailerUrl ? (
             <iframe
               src={site.trailerUrl}
@@ -134,14 +161,10 @@ export default async function Home() {
             />
           ) : (
             <div className="absolute inset-0 grid place-items-center text-center">
-              <div>
-                <span className="relative mx-auto grid h-20 w-20 place-items-center">
-                  <span aria-hidden className="absolute inset-0 animate-ripple-out rounded-full border border-glow/60" />
-                  <span aria-hidden className="absolute inset-0 animate-ripple-out rounded-full border border-glow/60 [animation-delay:1.2s]" />
-                  <Clapperboard aria-hidden className="text-glow" size={30} />
-                </span>
-                <p className="mt-5 font-serif text-xl">前導短片即將上線</p>
-                <p className="mt-1 text-sm text-dim">Coming soon</p>
+              <div className="px-6">
+                <GooseCamera className="mx-auto w-[min(300px,70cqh)]" />
+                <p className="mt-3 font-serif text-xl md:text-2xl">敬請期待前導短片</p>
+                <p className="mt-1 text-sm text-dim">Trailer coming soon</p>
               </div>
             </div>
           )}
@@ -150,10 +173,11 @@ export default async function Home() {
 
       {/* ───────── 地圖與交通 ───────── */}
       <section aria-labelledby="map-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="map-h" index={6} eyebrow="Venue" title="地圖與交通指引" more={{ href: "/guide", label: "完整現場指引" }} />
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-          <div className="reveal">
-            <MapEmbed />
+        <SectionHeading id="map-h" index={7} eyebrow="Venue" title="地圖與交通指引" more={{ href: "/guide", label: "完整現場指引" }} />
+        {/* 桌機：整列高度依視窗高度限制，讓標題＋地圖＋交通卡片在一個畫面內看得完 */}
+        <div className="mt-8 grid gap-5 lg:h-[clamp(460px,calc(100svh-17rem),580px)] lg:grid-cols-[1.6fr_1fr]">
+          <div className="reveal lg:h-full">
+            <MapEmbed heightClass="h-[min(480px,calc(100svh-17rem))] min-h-[360px] lg:h-full lg:min-h-0" />
           </div>
           <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-1">
             <div className="card reveal flex flex-col p-6" style={d(80)}>
@@ -208,7 +232,7 @@ export default async function Home() {
 
       {/* ───────── FAQ ───────── */}
       <section aria-labelledby="faq-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <SectionHeading id="faq-h" index={7} eyebrow="FAQ" title="常見問題" />
+        <SectionHeading id="faq-h" index={8} eyebrow="FAQ" title="常見問題" />
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
           <Faq />
           <MerchPicker />
@@ -217,31 +241,54 @@ export default async function Home() {
 
       {/* ───────── 結尾 CTA ───────── */}
       <section aria-labelledby="cta-h" className="container-x mt-20 md:mt-28 lg:mt-32">
-        <div className="card reveal relative overflow-hidden px-5 py-12 text-center sm:px-6 sm:py-14 md:py-20">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2">
-                <span
-                  className="block h-full w-full animate-ripple-out rounded-full border border-glow/25"
-                  style={{ animationDelay: `${i * 1.6}s`, animationDuration: "4.8s" }}
-                />
-              </span>
-            ))}
-          </div>
-          <h2 id="cta-h" className="relative font-serif text-[26px] font-bold sm:text-3xl md:text-4xl">
-            把 3 月 19、20 日留給電影
-          </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-mist/90">也留給一起看電影的人。不用報名，當天直接來就好；想收到活動提醒與電子報，可以在 Luma 留下 Email。</p>
-          <div className="relative mx-auto mt-8 flex w-full max-w-sm flex-col items-stretch gap-2.5 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
-            <LumaButton source="home-bottom" className="!px-7 !text-base">
-              訂閱活動提醒
-            </LumaButton>
-            {/* 手機：兩顆行事曆按鈕並排在提醒鈕下方；平板以上與提醒鈕同一列 */}
-            <AddToCalendar className="sm:justify-center" />
+        {/* 電影票造型：左為邀請與按鈕，右為票根（日期、地點、倒數），中間以打孔虛線分隔 */}
+        <div className="reveal relative grid overflow-hidden rounded-2xl border border-glow/20 bg-[radial-gradient(120%_140%_at_0%_0%,rgb(90_159_212/0.16),transparent_55%),linear-gradient(180deg,rgb(255_255_255/0.05),rgb(255_255_255/0.015))] lg:grid-cols-[1.35fr_1fr]">
+          {/* 左：邀請 */}
+          <div className="relative px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14">
+            <p className="eyebrow">See you at the screen</p>
+            <h2 id="cta-h" className="mt-4 font-serif text-[28px] font-bold leading-[1.25] sm:text-4xl md:text-[44px]">
+              把 3 月 19、20 日
+              <br />
+              留給<span className="text-glow">電影節</span>
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-mist/85">想收到活動提醒與電子報，可以在 Luma 留下 Email。</p>
+            <div className="mt-8 flex flex-col gap-3">
+              <LumaButton source="home-bottom" className="!px-7 !text-base sm:self-start">
+                訂閱活動提醒
+              </LumaButton>
+              <AddToCalendar />
+            </div>
           </div>
 
-          <div className="relative mt-10 flex justify-center">
-            <Countdown />
+          {/* 右：票根 */}
+          <div className="relative border-t border-dashed border-glow/30 px-6 py-10 sm:px-10 sm:py-12 lg:border-l lg:border-t-0 lg:px-10">
+            {/* 打孔缺口：手機在左右兩側、桌機在上下兩端 */}
+            <span aria-hidden className="absolute -left-3 -top-3 size-6 rounded-full border border-glow/20 bg-night lg:-left-3 lg:-top-3" />
+            <span aria-hidden className="absolute -right-3 -top-3 size-6 rounded-full border border-glow/20 bg-night lg:-bottom-3 lg:-left-3 lg:right-auto lg:top-auto" />
+            {/* 漣漪由票根擴散 */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="absolute left-1/2 top-[62%] size-[420px] -translate-x-1/2 -translate-y-1/2">
+                  <span
+                    className="block size-full animate-ripple-out rounded-full border border-glow/20"
+                    style={{ animationDelay: `${i * 1.6}s`, animationDuration: "4.8s" }}
+                  />
+                </span>
+              ))}
+            </div>
+
+            <div className="relative">
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-dim">
+                <span>Admit all</span>
+                <span>免費入場</span>
+              </div>
+              <p className="mt-4 font-serif text-[40px] font-bold leading-none tabular-nums text-moon sm:text-5xl">
+                03.19<span className="mx-2 text-glow/70">—</span>20
+              </p>
+              <p className="mt-3 text-sm text-mist/80">2027 · 週五、週六 · {site.venue.name}</p>
+              <div className="my-7 h-px bg-gradient-to-r from-glow/40 via-glow/15 to-transparent" />
+              <Countdown />
+            </div>
           </div>
         </div>
       </section>

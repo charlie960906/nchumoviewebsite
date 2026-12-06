@@ -50,6 +50,18 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="what-h" className="container-x mt-24">
+        <SectionHeading id="what-h" index={1} eyebrow="What" title="一個讓異鄉人與在地人坐在同一片草地上的夜晚" />
+        <div className="mt-8 grid max-w-3xl gap-5 text-[15px] leading-loose text-mist/90 sm:text-base md:text-[17px]">
+          <p className="reveal">
+            中興星空電影節從校園裡的國際交流出發。在中興大學，來自不同國家的學生與在地學生共享同一座校園，卻不一定有機會坐下來，看同一部電影、聊同一件事。
+          </p>
+          <p className="reveal">
+            兩天的活動包含兩部電影的星空放映、《美國女孩》導演阮鳳儀映後講座、「泅」與「涯」兩大概念展區、22 攤市集、現場演出與快閃遊戲。「波紋的音像」收集一首首歌與關於「水」和「歸屬感」的故事，現場設置在主視覺 TRUSS 牆後，線上也能在黑膠互動館聆聽。
+          </p>
+        </div>
+      </section>
+
       <section aria-labelledby="org-h" className="container-x mt-24">
         <SectionHeading id="org-h" eyebrow="Organizers" title="指導與執行單位" />
         <div className="mt-8 grid gap-5 lg:grid-cols-[2fr_1fr]">

@@ -57,6 +57,10 @@ export default async function ProgramPage() {
             </>
           }
         />
+        {/* 市集介紹（原策展理念頁「泱合流」的星空市集．淼） */}
+        <p className="reveal mt-6 max-w-3xl leading-loose text-mist/90">
+          物件承載著記憶，飲食牽引著遠方，市集是一處暫時匯聚的水域，容納不同的生活樣貌與生命經驗，讓原本各自流動的故事，在此交叉、碰撞，又緩緩洄游。歸屬並不總是來自熟悉的水土，也可能藏身於一次駐足、一場相遇，或一份被傳遞的心意；人群沿著各自的軌跡流動，日常便有了新的形狀；每次相遇，也都成為漣漪向外擴散的起點。
+        </p>
         <div className="reveal mt-8">
           <VendorWall />
         </div>

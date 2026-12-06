@@ -47,24 +47,30 @@ export default function Countdown() {
 
   return (
     <div>
-      <p className="mb-3 text-sm text-dim">
-        距離 <time dateTime={site.start}>2027/3/19（五）15:00</time> 星空市集開始
+      <p className="mb-4 flex items-center gap-2 text-sm text-dim">
+        <span aria-hidden className="relative flex size-2">
+          <span className="absolute inset-0 animate-ping rounded-full bg-glow/60" />
+          <span className="relative size-2 rounded-full bg-glow" />
+        </span>
+        <span>
+          距離 <time dateTime={site.start}>3/19（五）15:00</time> 星空市集開始
+        </span>
       </p>
       <div
         role="timer"
         aria-label={p ? `距離開幕還有 ${p.d} 天 ${p.h} 小時 ${p.m} 分` : "倒數計時"}
-        className="flex gap-2.5 sm:gap-3"
+        className="grid grid-cols-[1.35fr_1fr_1fr_1fr] items-end divide-x divide-glow/15"
       >
-        {cells.map(([label, v]) => (
-          <div
-            key={label}
-            aria-hidden
-            className="card w-[68px] px-2 py-3 text-center backdrop-blur-sm sm:w-[84px] sm:py-4"
-          >
-            <div className="font-mono text-2xl font-bold tabular-nums text-moon sm:text-4xl">
+        {cells.map(([label, v], i) => (
+          <div key={label} aria-hidden className={i === 0 ? "pr-3" : "px-3"}>
+            <div
+              className={`font-mono font-bold leading-none tabular-nums ${
+                i === 0 ? "text-[40px] text-moon sm:text-5xl" : "text-2xl text-mist sm:text-[28px]"
+              } ${label === "秒" ? "!text-glow" : ""}`}
+            >
               {v === null ? "--" : String(v).padStart(label === "天" ? 3 : 2, "0")}
             </div>
-            <div className="mt-1 text-xs text-dim">{label}</div>
+            <div className="mt-2 font-mono text-[11px] tracking-[0.2em] text-dim">{label}</div>
           </div>
         ))}
       </div>

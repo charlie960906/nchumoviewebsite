@@ -91,64 +91,41 @@
   100% { transform: scale(1); opacity: 0; }
 }
 .states-ripple { transform-box: fill-box; transform-origin: center; animation: states-ripple 3.3s var(--ease-ripple) infinite; }
-/* 策展理念頁：水的旅程（星光閃爍、河面水光流動、液字水波、氣字呼吸） */
+/* 策展理念頁：一滴水的旅程（星光閃爍、支流水光流動） */
 @keyframes journey-twinkle {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
 }
 @keyframes journey-flow { to { stroke-dashoffset: -400; } }
-@keyframes journey-wave {
-  0%, 100% { transform: skewX(0deg) translateY(0); }
-  33% { transform: skewX(-3deg) translateY(-2px); }
-  66% { transform: skewX(3deg) translateY(2px); }
-}
-@keyframes journey-breathe {
-  0%, 100% { filter: blur(0); opacity: 0.95; }
-  50% { filter: blur(2.5px); opacity: 0.6; }
-}
-/* 序章水滴：落下的瞬間（45%）正好對上漣漪開始的時間 */
-@keyframes journey-drop {
-  0% { transform: translateY(-150px) scaleY(1.2); opacity: 0; }
-  12% { opacity: 1; }
-  45% { transform: translateY(0) scaleY(1); opacity: 1; }
-  48%, 100% { transform: translateY(0) scale(1.4, 0.4); opacity: 0; }
-}
-.journey-drop { transform-box: fill-box; transform-origin: 50% 100%; animation: journey-drop 3.6s cubic-bezier(0.55, 0, 1, 0.45) infinite; }
 .journey-twinkle { animation: journey-twinkle 4s ease-in-out infinite; }
 .journey-flow { animation: journey-flow 7s linear infinite; }
-@keyframes journey-trickle { to { stroke-dashoffset: -36; } }
-.journey-trickle { animation: journey-trickle 1.4s linear infinite; }
-@keyframes journey-window {
-  0%, 82%, 100% { opacity: 0.85; }
-  88% { opacity: 0.2; }
+
+/* 前導短片預留區：中興鵝攝影師（GooseCamera.tsx） */
+@keyframes goose-bob { 50% { transform: translateY(-4px) rotate(-1deg); } }
+@keyframes goose-spin { to { transform: rotate(360deg); } }
+@keyframes goose-rec { 50% { opacity: 0.15; } }
+@keyframes goose-beam { 50% { opacity: 0.45; } }
+.goose-bob { animation: goose-bob 3.2s ease-in-out infinite; transform-origin: 110px 150px; }
+.goose-reel { animation: goose-spin 2.4s linear infinite; }
+.goose-rec { animation: goose-rec 1.2s steps(1) infinite; }
+.goose-beam { animation: goose-beam 3.2s ease-in-out infinite; }
+.goose-ripple { animation: states-ripple 3.2s ease-out infinite; transform-origin: 110px 166px; transform-box: view-box; }
+
+/* 施工中畫面（UnderConstruction.tsx）：CMD 游標閃爍、敲鍵盤的中興鵝（TypingGoose.tsx） */
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes tgoose-tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes tgoose-bob { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+@keyframes tgoose-pop {
+  0% { opacity: 0; transform: translateY(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
 }
-.journey-window { animation: journey-window 6s ease-in-out infinite; }
-/* 結尾水花：小水滴以拋物線飛出再灑落（x 等速、y 先減速上升再加速落下），落地即消失；落點漣漪在那一刻才顯現 */
-@keyframes journey-splash-x { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
-@keyframes journey-splash-y {
-  0% { transform: translateY(0); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  42% { transform: translateY(var(--h)); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.4); }
-  96% { opacity: 1; }
-  100% { transform: translateY(var(--dy)); opacity: 0; }
+.tgoose .tgoose-tap { animation: tgoose-tap 0.3s ease-in-out infinite; }
+.tgoose .tgoose-bob { animation: tgoose-bob 0.6s ease-in-out infinite; transform-box: view-box; transform-origin: 120px 120px; }
+.tgoose .tgoose-pop { animation: tgoose-pop 0.9s ease-out infinite; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tgoose .tgoose-tap, .tgoose .tgoose-bob, .tgoose .tgoose-pop { animation: none; }
 }
-.journey-splash-x { animation: journey-splash-x 1s linear both; }
-.journey-splash-y { animation: journey-splash-y 1s both; }
-@keyframes journey-crown {
-  0% { transform: scale(0.2, 0.2); opacity: 0.9; }
-  30% { transform: scale(1, 2.6); opacity: 0.75; }
-  100% { transform: scale(1.6, 0.4); opacity: 0; }
-}
-.journey-crown { transform-box: fill-box; transform-origin: 50% 100%; animation: journey-crown 0.6s ease-out both; }
-@keyframes journey-show { from { opacity: 0; } to { opacity: 1; } }
-.journey-show { opacity: 0; animation: journey-show 0.2s ease-out forwards; }
-/* 倒影隨水波輕輕晃動 */
-@keyframes journey-reflect {
-  0%, 100% { transform: skewX(0deg) translateX(0); }
-  50% { transform: skewX(-1.5deg) translateX(4px); }
-}
-.journey-reflect { transform-origin: 50% 50%; animation: journey-reflect 5s ease-in-out infinite; }
-.journey-wave { display: inline-block; animation: journey-wave 4.5s ease-in-out infinite; }
-.journey-breathe { display: inline-block; animation: journey-breathe 5s ease-in-out infinite; }
 
 /* 關閉動態時，霧氣改為靜止的淡淡一縷，不會整個消失 */
 @media (prefers-reduced-motion: reduce) {
@@ -572,4 +549,68 @@ html.no-splash #splash { display: none; }
 .marquee-reflection-flip .program-marquee-track { padding-block: 0; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-reflection-flip { filter: blur(1px); }
+}
+
+/* 策展理念頁首的課本旁注：便利貼樣式（淡黃紙、框線、膠帶、微斜），滑鼠移入或點一下放大，再點一下／點外面／Esc 縮回（StickyNote.tsx 控制 data-open） */
+.margin-note {
+  position: relative; display: block; max-width: 30rem;
+  padding: 0.75rem 0.9rem 0.55rem;
+  font-size: 9.5px; line-height: 1.65; color: #3b3523;
+  background: linear-gradient(180deg, #fbf1bf 0%, #f6e7a6 100%);
+  border: 1px solid #d9c677;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  transform: rotate(-1.5deg);
+  cursor: zoom-in;
+  transition: transform 280ms var(--ease-ripple), font-size 280ms var(--ease-ripple), box-shadow 280ms ease;
+}
+/* 頂端膠帶 */
+.margin-note::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgb(234 240 247 / 0.55); border: 1px solid rgb(255 255 255 / 0.35);
+}
+.margin-note .note-label { margin-bottom: 0.35rem; font-size: 0.85em; letter-spacing: 0.3em; color: #8a7a3d; border-bottom: 1px dashed #d1bd6c; padding-bottom: 0.25rem; }
+.margin-note .note-term { font-family: var(--font-serif, serif); font-size: 1.15em; color: #1f1b10; }
+.margin-note .note-accent { color: #1f5f8b; }
+.margin-note .note-dim { color: #85784a; }
+.margin-note[data-open="true"] {
+  outline: none; transform: rotate(0deg); z-index: 20; cursor: zoom-out;
+  font-size: 16px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 24px 50px -16px rgb(0 0 0 / 0.75);
+}
+.margin-note:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(140 196 236 / 0.6), 0 24px 50px -16px rgb(0 0 0 / 0.75); }
+@media (hover: hover) {
+  .margin-note:hover:not([data-dismissed="true"]) { transform: rotate(0deg); z-index: 20; cursor: zoom-out; font-size: 16px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 24px 50px -16px rgb(0 0 0 / 0.75); }
+}
+/* 桌機：便利貼在右欄，改用 transform 放大（不推擠下方版面） */
+@media (min-width: 1024px) {
+  .margin-note { transform-origin: top right; }
+  .margin-note[data-open="true"], .margin-note:hover:not([data-dismissed="true"]) { font-size: 9.5px; transform: rotate(0deg) scale(1.6); }
+}
+@media (prefers-reduced-motion: reduce) { .margin-note { transition: none; } }
+
+/* 策展理念「尋歸而覓屬」配圖（BelongArt.tsx） */
+@keyframes belong-flow { to { stroke-dashoffset: -64; } }
+@keyframes belong-ripple {
+  0% { transform: scale(0.06); opacity: 0; }
+  10% { opacity: 0.85; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes belong-wave { to { transform: translateX(-30px); } }
+@keyframes belong-sprout {
+  0%, 100% { transform: rotate(-4deg) scaleY(0.96); }
+  50% { transform: rotate(4deg) scaleY(1.04); }
+}
+.belong-art .animate-breathe { transform-box: fill-box; transform-origin: center; }
+.belong-flow { stroke-dasharray: 10 22; animation: belong-flow 2.6s linear infinite; }
+.belong-flow-slow { animation-duration: 4.2s; }
+.belong-flow-up { animation-duration: 2s; }
+.belong-ripple { transform-box: fill-box; transform-origin: center; opacity: 0; animation: belong-ripple 3.9s var(--ease-ripple) infinite; }
+.belong-wave { animation: belong-wave 3.2s linear infinite; }
+.belong-sprout { transform-box: view-box; animation: belong-sprout 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .belong-flow, .belong-wave, .belong-sprout { animation: none; }
+  .belong-ripple { animation: none; opacity: 0.25; transform: scale(0.7); }
+  .belong-mover { display: none; }
 }

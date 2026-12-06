@@ -74,8 +74,9 @@ export default function Faq({ limit }: { limit?: number }) {
     go(dx < 0 ? idx + 1 : idx - 1);
   };
 
-  // 最後一題時進度點停在終點，播完後回到第一題
-  const pos = n > 1 ? ((idx + (idx < n - 1 ? step : 0)) / (n - 1)) * 100 : 0;
+  // 一般題目：播放頭慢慢跑向下一個點；最後一題：播放頭沿軌道倒回第一個點，播完即回到第 1 題
+  const pos =
+    n > 1 ? (idx < n - 1 ? ((idx + step) / (n - 1)) * 100 : (1 - step) * 100) : 0;
   const glide = playing ? "" : "transition-all duration-300";
 
   return (
