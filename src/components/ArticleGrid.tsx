@@ -10,20 +10,32 @@ const HOLD_MS = 420;
 /** 手指／滑鼠移動超過這個距離就當成捲動，不觸發長按（px） */
 const MOVE_TOLERANCE = 10;
 
-/** 按住期間整頁禁止選字：手機／平板長按時，系統選字常會落在剛浮出的預覽文字或旁邊的段落上 */
-const blockSelect = (e: Event) => e.preventDefault();
-function lockSelection() {
+/**
+ * 按住期間整頁暫停選字與系統長按選單：
+ * 預覽在 420ms 就浮出來，手指還按著，Android／iPadOS 的長按（約 500ms）會落在預覽上，
+ * 跳出選字或「返回／重新載入…」的頁面選單，所以要對整頁擋，不能只擋格子。
+ */
+const blockEvent = (e: Event) => e.preventDefault();
+let releaseMenuTimer: number | undefined;
+function lockPress() {
+  window.clearTimeout(releaseMenuTimer);
   const s = document.documentElement.style;
   s.setProperty("-webkit-user-select", "none");
   s.setProperty("user-select", "none");
-  document.addEventListener("selectstart", blockSelect);
+  s.setProperty("-webkit-touch-callout", "none");
+  document.addEventListener("selectstart", blockEvent);
+  window.addEventListener("contextmenu", blockEvent, { capture: true });
   window.getSelection()?.removeAllRanges();
 }
-function unlockSelection() {
+function unlockPress() {
   const s = document.documentElement.style;
   s.removeProperty("-webkit-user-select");
   s.removeProperty("user-select");
-  document.removeEventListener("selectstart", blockSelect);
+  s.removeProperty("-webkit-touch-callout");
+  document.removeEventListener("selectstart", blockEvent);
+  // 放開後瀏覽器偶爾才補送 contextmenu，晚一點再解除
+  window.clearTimeout(releaseMenuTimer);
+  releaseMenuTimer = window.setTimeout(() => window.removeEventListener("contextmenu", blockEvent, { capture: true }), 400);
 }
 
 /**
@@ -45,7 +57,7 @@ export default function ArticleGrid() {
 
   const close = useCallback(() => {
     cancel();
-    unlockSelection();
+    unlockPress();
     setPeek((cur) => {
       if (cur) suppressClick.current = true;
       return null;
@@ -80,7 +92,7 @@ export default function ArticleGrid() {
   useEffect(
     () => () => {
       cancel();
-      unlockSelection();
+      unlockPress();
     },
     [cancel],
   );
@@ -88,7 +100,7 @@ export default function ArticleGrid() {
   /** 還沒變成預覽就放開／移開：停止計時並恢復選字（預覽開著時由 close 處理） */
   const release = () => {
     cancel();
-    if (!peek) unlockSelection();
+    if (!peek) unlockPress();
   };
 
   const handlers = (a: Article) => ({
@@ -96,7 +108,7 @@ export default function ArticleGrid() {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       suppressClick.current = false;
       start.current = { x: e.clientX, y: e.clientY };
-      lockSelection();
+      lockPress();
       timer.current = window.setTimeout(() => {
         timer.current = null;
         window.getSelection()?.removeAllRanges();
