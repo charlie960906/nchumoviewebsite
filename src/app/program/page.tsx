@@ -8,9 +8,6 @@ import SectionHeading from "@/components/SectionHeading";
 import Schedule from "@/components/Schedule";
 import VendorWall from "@/components/VendorWall";
 import ProgramMarquee from "@/components/ProgramMarquee";
-import Echoes from "@/components/echoes/Echoes";
-import { staff, withCovers } from "@/lib/staff";
-import { ECHOES_LEAD } from "@/lib/echoes-concept";
 import LumaButton from "@/components/LumaButton";
 import AddToCalendar from "@/components/AddToCalendar";
 import JsonLd from "@/components/JsonLd";
@@ -27,7 +24,7 @@ const marketTimes = sessions
   .map((s) => `${dayOf(s.day).label}（${dayOf(s.day).weekday}）${s.start}–${s.end}`)
   .join("・");
 
-export default async function ProgramPage() {
+export default function ProgramPage() {
   return (
     <>
       <JsonLd data={[festivalLd, breadcrumbLd([{ name: "活動與市集", path: "/program" }])]} />
@@ -72,25 +69,8 @@ export default async function ProgramPage() {
         <ProgramMarquee programs={programs.filter((p) => p.slug !== "market")} placeholders={comingSoonFilms} />
       </section>
 
-      {/* 波紋的音像：直接嵌入黑膠唱片櫃互動（與 /interactive/echoes 同一個元件） */}
-      <section aria-labelledby="echoes-h" className="container-x mt-24">
-        <SectionHeading
-          id="echoes-h"
-          index={3}
-          eyebrow="Echoes of Home"
-          title="波紋的音像"
-          more={{ href: "/interactive/echoes", label: "全部黑膠" }}
-        />
-        <p className="reveal mt-4 max-w-2xl text-mist/90">
-          {ECHOES_LEAD}
-        </p>
-        <div className="mt-8">
-          <Echoes staff={await withCovers(staff)} />
-        </div>
-      </section>
-
       <section aria-labelledby="tt-h" className="container-x mt-24">
-        <SectionHeading id="tt-h" index={4} eyebrow="Timetable" title="日程總覽" />
+        <SectionHeading id="tt-h" index={3} eyebrow="Timetable" title="日程總覽" />
         <div className="reveal mt-8">
           <Schedule />
         </div>

@@ -52,11 +52,6 @@ export default async function ZonePage({ params }: Props) {
           subtitle={z.subtitle}
           path={`themes\\${z.slug}`}
           building={`「${z.rooms[0].char}」與「${z.rooms[1].char}」兩個空間`}
-          summary={z.summary}
-          links={[
-            { href: "/themes", label: "策展理念", back: true },
-            ...zones.filter((x) => x.slug !== z.slug).map((x) => ({ href: zonePath(x), label: `看看展區「${zoneName(x)}」` })),
-          ]}
         />
       ) : (
         <ZoneDetail z={z} preview={dev} />

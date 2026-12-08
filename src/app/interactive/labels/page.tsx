@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const crumbs = [
-  { name: "線上互動館", path: "/interactive" },
+  { name: "波紋的音像", path: "/interactive/echoes" },
   { name: "貼標籤", path: "/interactive/labels" },
 ];
 

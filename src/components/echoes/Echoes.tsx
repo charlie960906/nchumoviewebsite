@@ -163,7 +163,6 @@ export default function Echoes({ staff, grid = false }: { staff: Staff[]; grid?:
       };
 
   const cur = staff[focus];
-  const isSample = staff.some((s) => s.sample);
 
   return (
     <div>
@@ -257,7 +256,6 @@ export default function Echoes({ staff, grid = false }: { staff: Staff[]; grid?:
         </section>
       )}
 
-      {isSample && <p className="mt-6 text-center text-xs text-dim">※ 部分黑膠為示範內容（暱稱、歌曲與故事皆為佔位），工作人員繳交後陸續替換。</p>}
 
       {/* 播放器掛到 body：避免外層區塊的 transform（淡入動畫）讓 fixed 定位失效 */}
       {mounted &&

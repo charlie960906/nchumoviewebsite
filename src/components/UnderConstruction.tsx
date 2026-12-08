@@ -97,7 +97,7 @@ export default function UnderConstruction({ char, accent, eyebrow, title, subtit
               <span className="grid h-4 w-4 place-items-center rounded-[3px] bg-black font-mono text-[9px] leading-none text-white ring-1 ring-white/40">
                 C:\
               </span>
-              <span className="truncate">命令提示字元 - build {path}</span>
+              <span className="truncate">NCH FILM FESTIVAL.RIPPLE - build {path}</span>
               <span className="ml-auto flex shrink-0 font-mono text-white/70">
                 <span className="w-9 text-center">─</span>
                 <span className="w-9 text-center">☐</span>
@@ -107,10 +107,10 @@ export default function UnderConstruction({ char, accent, eyebrow, title, subtit
             <p className="sr-only">{lines.slice(1).join("")}</p>
             <pre
               aria-hidden
-              className="min-h-[12rem] whitespace-pre-wrap break-all px-4 py-3 font-mono text-[14px] leading-relaxed text-[#cccccc] md:text-[15px]"
+              className="h-[17rem] overflow-hidden whitespace-pre-wrap break-all px-4 py-3 font-mono text-[14px] leading-relaxed text-[#cccccc] md:h-[14rem] md:text-[15px]"
             >
               <span className="text-white/45">
-                {"Microsoft Windows [版本 10.0.26300]\n(c) Microsoft Corporation. 著作權所有，並保留一切權利。\n\n"}
+                {"NCH FILM FESTIVAL.RIPPLE 2027/03/19 - 2027/03/20\n\n"}
               </span>
               {full.slice(0, n)}
               <span

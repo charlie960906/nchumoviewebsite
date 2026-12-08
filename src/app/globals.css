@@ -621,3 +621,4 @@ html.no-splash #splash { display: none; }
 @media (prefers-reduced-motion: reduce) {
   [class*="peek-fade"], [class*="peek-pop"] { animation: none !important; }
 }
+

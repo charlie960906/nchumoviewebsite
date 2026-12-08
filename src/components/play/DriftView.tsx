@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import Drift from "./Drift";
 
 const crumbs = [
-  { name: "線上互動館", path: "/interactive" },
+  { name: "波紋的音像", path: "/interactive/echoes" },
   { name: "漂流詞幸運籤", path: "/interactive/drift" },
 ];
 

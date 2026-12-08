@@ -6,7 +6,7 @@ import { accentOf, echoSubmissions, spotifyTrackId } from "@/lib/echo-submission
  *
  * ★ 工作人員的歌與故事請填在 echo-submissions.ts，不要改這裡。
  *   這裡把每筆繳交和 crew.ts 的團隊名單合併：名字、組別自動帶入。
- * ★ 真實繳交少於 MIN_REAL 張時，唱片櫃後面用下方 sampleStaff（示範黑膠）補滿，頁面會標示示範內容；
+ * ★ 真實繳交少於 MIN_REAL 張時，唱片櫃後面用下方 sampleStaff（示範黑膠）補滿（頁面不另外標示）；
  *   繳交夠多之後示範黑膠自動消失。
  *
  * ⚠ 這個檔案會匯入 crew.ts（server-only），只能在伺服器端使用；

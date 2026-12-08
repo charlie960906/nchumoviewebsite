@@ -41,7 +41,8 @@ export function llmsTxt() {
     `- [團隊成員](${abs("/team")})`,
     "",
     "## Optional",
-    `- [線上互動館](${abs("/interactive")})：波紋的音像、漂流詞幸運籤、心理測驗`,
+    `- [波紋的音像](${abs("/interactive/echoes")})：黑膠唱片櫃，關於「水」與「歸屬感」的歌與故事`,
+    `- [心理測驗](${abs("/interactive/quiz")})：你是《美國女孩》中的哪個角色`,
     `- [完整內容（llms-full.txt）](${abs("/llms-full.txt")})`,
     "",
   ];

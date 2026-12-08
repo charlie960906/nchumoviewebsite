@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/team", 0.6),
     page("/articles", 0.7),
     page("/update", 0.5, "weekly"),
-    page("/interactive", 0.7),
     page("/interactive/echoes", 0.7),
     page("/interactive/drift", 0.5, "monthly"),
     page("/interactive/quiz", 0.5, "monthly"),

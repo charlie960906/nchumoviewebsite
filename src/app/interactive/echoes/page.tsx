@@ -18,7 +18,6 @@ export const metadata: Metadata = pageMeta({
 export default async function EchoesPage() {
   const records = await withCovers(staff);
   const crumbs = [
-    { name: "線上互動館", path: "/interactive" },
     { name: "波紋的音像", path: "/interactive/echoes" },
   ];
   const listLd = {

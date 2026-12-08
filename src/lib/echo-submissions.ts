@@ -56,6 +56,17 @@ export const echoSubmissions: EchoSubmission[] = [
     storyContent:
       "我推薦的歌曲是 TWICE 的 One in a million，雖然不是最新的歌，但如果最近有遇到困難或壓力很大，覺得自己什麼事都做不好，心情低落的話，這首歌的歌詞和旋律能讓人重拾信心，恢復動力繼續努力。",
   },
+  {
+    member: "謝宜倫",
+    id: "yilun",
+    nickname: "ㄒ一ㄌ",
+    songTitle: "滯留鋒",
+    songArtist: "Bestards",
+    spotify: "https://open.spotify.com/track/4lMNnQmrG15MzxbFXECbCy",
+    lyric: "生命總要人一再地練習，練習勇敢、練習把疼痛忘記。",
+    storyContent:
+      "知道走路為什麼要向前看嗎？因為一直回頭容易撞到電線桿。但有些回憶像一場下不停的滯留鋒，讓人忍不住在雨裡回頭張望。不過，雨總會停，天總會晴。等到彩虹爬上天空，請頭也不回地向前走吧，你會看見屬於自己的天地。",
+  },
 ];
 
 /** 沒填代表色時依繳交順序輪流配色 */

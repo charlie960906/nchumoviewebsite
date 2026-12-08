@@ -14,6 +14,12 @@ export const metadata: Metadata = pageMeta({
 
 const updates = [
   {
+    date: "12/08 20:57",
+    version: "Beta2026.12.08.24",
+    summary:
+      "「線上互動館」改名為「波紋的音像」，入口直接進入唱片櫃；「波紋的音像」新增一張黑膠（滯留鋒）；活動與市集頁移除唱片櫃區塊，內容更聚焦在市集與節目；展區施工中畫面改為簡潔的命令列樣式。",
+  },
+  {
     date: "12/08 20:21",
     version: "Beta2026.12.08.22",
     summary:

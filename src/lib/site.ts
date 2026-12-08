@@ -143,7 +143,7 @@ export const footerNav: readonly NavGroup[] = [
     links: [
       { href: "/guide", label: "現場指引" },
       { href: "/articles", label: "文章專欄" },
-      { href: "/interactive", label: "線上互動館" },
+      { href: "/interactive/echoes", label: "波紋的音像" },
     ],
   },
   {
