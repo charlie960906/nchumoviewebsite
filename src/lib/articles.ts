@@ -161,8 +161,6 @@ const list: Article[] = [
 /** 新到舊 */
 export const articles: readonly Article[] = [...list].sort((a, b) => b.date.localeCompare(a.date));
 
-export const articleCategories: readonly ArticleCategory[] = ["電影分析", "策展論述"];
-
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 
 export const articlePath = (a: Article) => `/articles/${a.slug}`;
@@ -187,6 +185,3 @@ export const articleDateLong = (a: Article) => {
   const [y, m, d] = a.date.split("-").map(Number);
   return `${y}年${m}月${d}日`;
 };
-
-/** 2026-12-01 → 2026.12.01 */
-export const articleDate = (a: Article) => a.date.replaceAll("-", ".");

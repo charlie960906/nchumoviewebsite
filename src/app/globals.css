@@ -614,3 +614,10 @@ html.no-splash #splash { display: none; }
   .belong-ripple { animation: none; opacity: 0.25; transform: scale(0.7); }
   .belong-mover { display: none; }
 }
+
+/* 文章專欄長按預覽（ArticleGrid） */
+@keyframes peek-fade { from { opacity: 0; } }
+@keyframes peek-pop { from { opacity: 0; transform: scale(.92); } }
+@media (prefers-reduced-motion: reduce) {
+  [class*="peek-fade"], [class*="peek-pop"] { animation: none !important; }
+}

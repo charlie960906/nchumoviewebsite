@@ -1,0 +1,177 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BookOpen } from "lucide-react";
+import { type Article, articleDateLong, articlePath, articleReadMin, articles } from "@/lib/articles";
+
+/** 按住多久算長按（ms） */
+const HOLD_MS = 420;
+/** 手指／滑鼠移動超過這個距離就當成捲動，不觸發長按（px） */
+const MOVE_TOLERANCE = 10;
+
+/**
+ * /articles：參考 Instagram 個人頁的三欄格狀（桌機、手機都是三欄，格子緊貼）。
+ * 點一下進文章；長按放大預覽（桌機左圖右文、手機上圖下文），放開就收起，跟 IG 一樣。
+ */
+export default function ArticleGrid() {
+  const [peek, setPeek] = useState<Article | null>(null);
+  const timer = useRef<number | null>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  /** 剛結束長按：吃掉放開後緊接著的 click，避免直接跳進文章 */
+  const suppressClick = useRef(false);
+
+  const cancel = useCallback(() => {
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = null;
+    start.current = null;
+  }, []);
+
+  const close = useCallback(() => {
+    cancel();
+    setPeek((cur) => {
+      if (cur) suppressClick.current = true;
+      return null;
+    });
+  }, [cancel]);
+
+  // 預覽開著時：放開（不論在哪裡放開）或按 Esc 就收起
+  useEffect(() => {
+    if (!peek) return;
+    const onUp = () => close();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [peek, close]);
+
+  // 預覽開著時鎖住頁面捲動
+  useEffect(() => {
+    if (!peek) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prev;
+    };
+  }, [peek]);
+
+  useEffect(() => cancel, [cancel]);
+
+  const handlers = (a: Article) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      suppressClick.current = false;
+      start.current = { x: e.clientX, y: e.clientY };
+      timer.current = window.setTimeout(() => {
+        timer.current = null;
+        setPeek(a);
+        navigator.vibrate?.(10);
+      }, HOLD_MS);
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = start.current;
+      if (s && Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE_TOLERANCE) cancel();
+    },
+    onPointerUp: cancel,
+    onPointerLeave: () => {
+      if (!peek) cancel();
+    },
+    onClick: (e: React.MouseEvent) => {
+      if (suppressClick.current) {
+        e.preventDefault();
+        suppressClick.current = false;
+      }
+    },
+    // 手機長按不要跳出系統的連結／圖片選單
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  });
+
+  return (
+    <>
+      <ul className="grid grid-cols-3 gap-[3px] md:gap-1">
+        {articles.map((a) => (
+          <li key={a.slug}>
+            <Link
+              href={articlePath(a)}
+              aria-label={`${a.title}（${a.category}，${articleDateLong(a)}）`}
+              draggable={false}
+              className="group relative block aspect-[3/4] select-none overflow-hidden bg-night-3 [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
+              {...handlers(a)}
+            >
+              {a.cover ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={a.cover.src}
+                  alt=""
+                  width={a.cover.w}
+                  height={a.cover.h}
+                  loading="lazy"
+                  draggable={false}
+                  className="pointer-events-none h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <span className="grid h-full place-items-center p-3 text-center font-serif text-sm text-mist">{a.title}</span>
+              )}
+              {/* 桌機滑過時淡淡顯示分類與標題 */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 hidden flex-col justify-end bg-gradient-to-t from-black/75 via-black/10 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:flex"
+              >
+                <span className="text-xs font-bold text-glow">#{a.category}</span>
+                <span className="mt-1 line-clamp-2 font-serif text-base font-bold leading-snug text-moon">{a.title}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {peek && <Peek a={peek} />}
+    </>
+  );
+}
+
+/** 長按預覽：桌機左圖右文（標題 → 簡介 → #分類 → 日期、閱讀時間），手機上圖下文（圖 → #分類 → 標題 → 簡介 → 日期、閱讀時間） */
+function Peek({ a }: { a: Article }) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${a.title} 預覽`}
+      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4 backdrop-blur-md [animation:peek-fade_.18s_ease-out]"
+    >
+      <div className="grid max-h-[calc(100svh-2rem)] w-full max-w-[400px] overflow-hidden rounded-2xl border border-white/10 bg-night-2 shadow-2xl [animation:peek-pop_.22s_cubic-bezier(.2,.9,.3,1.2)] md:max-w-4xl md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {a.cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={a.cover.src}
+            alt=""
+            width={a.cover.w}
+            height={a.cover.h}
+            className="max-h-[50svh] w-full object-cover md:h-full md:max-h-[80svh]"
+          />
+        )}
+        <div className="flex min-w-0 flex-col overflow-y-auto p-5 md:justify-center md:p-9">
+          <span className="self-start rounded-md bg-white/[0.07] px-2.5 py-1 text-xs font-bold text-moon md:order-3 md:mt-6">
+            #{a.category}
+          </span>
+          <p className="mt-3 font-serif text-xl font-black leading-snug md:order-1 md:mt-0 md:text-3xl">{a.title}</p>
+          <p className="mt-3 line-clamp-4 text-[15px] leading-relaxed text-mist/85 md:order-2 md:mt-5 md:line-clamp-6 md:text-base">
+            {a.excerpt}
+          </p>
+          <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-dim md:order-4 md:text-sm">
+            <span>{articleDateLong(a)}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen aria-hidden size={14} className="text-glow" />
+              {articleReadMin(a)} 分鐘閱讀
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
