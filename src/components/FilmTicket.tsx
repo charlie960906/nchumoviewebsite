@@ -155,8 +155,11 @@ export default function FilmTicket({
     setDragging(false);
     setPhase("tearing");
     track("ticket_interact", { action: "tear", item: program.slug });
-    const fontFamily = stubRef.current ? getComputedStyle(stubRef.current).fontFamily : "sans-serif";
-    renderStub({ title: program.title, titleEn: program.titleEn, meta, code: f.code, when, fontFamily, layout: wide ? "portrait" : "landscape" })
+    const el = stubRef.current;
+    const fontFamily = el ? getComputedStyle(el).fontFamily : "sans-serif";
+    // offsetWidth／offsetHeight 不受拖曳時的 transform 影響，量到的是票根原本的比例
+    const ratio = el && el.offsetHeight ? el.offsetWidth / el.offsetHeight : undefined;
+    renderStub({ title: program.title, titleEn: program.titleEn, meta, code: f.code, when, fontFamily, layout: wide ? "portrait" : "landscape", ratio })
       .then((blob) => {
         const file = new File([blob], filename, { type: "image/png" });
         setImg({ url: URL.createObjectURL(blob), file });

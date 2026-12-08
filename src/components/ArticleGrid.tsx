@@ -2,17 +2,33 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen } from "lucide-react";
-import { type Article, articleDateLong, articlePath, articleReadMin, articles } from "@/lib/articles";
+import { BookOpen, Pin } from "lucide-react";
+import { type Article, articleDateLong, articlePath, articleReadMin, articlesPinnedFirst } from "@/lib/articles";
 
 /** 按住多久算長按（ms） */
 const HOLD_MS = 420;
 /** 手指／滑鼠移動超過這個距離就當成捲動，不觸發長按（px） */
 const MOVE_TOLERANCE = 10;
 
+/** 按住期間整頁禁止選字：手機／平板長按時，系統選字常會落在剛浮出的預覽文字或旁邊的段落上 */
+const blockSelect = (e: Event) => e.preventDefault();
+function lockSelection() {
+  const s = document.documentElement.style;
+  s.setProperty("-webkit-user-select", "none");
+  s.setProperty("user-select", "none");
+  document.addEventListener("selectstart", blockSelect);
+  window.getSelection()?.removeAllRanges();
+}
+function unlockSelection() {
+  const s = document.documentElement.style;
+  s.removeProperty("-webkit-user-select");
+  s.removeProperty("user-select");
+  document.removeEventListener("selectstart", blockSelect);
+}
+
 /**
  * /articles：參考 Instagram 個人頁的三欄格狀（桌機、手機都是三欄，格子緊貼）。
- * 點一下進文章；長按放大預覽（桌機左圖右文、手機上圖下文），放開就收起，跟 IG 一樣。
+ * 策展論述三篇釘選在最上面（右上角圖釘）；點一下進文章；長按放大預覽（桌機左圖右文、手機上圖下文），放開就收起，跟 IG 一樣。
  */
 export default function ArticleGrid() {
   const [peek, setPeek] = useState<Article | null>(null);
@@ -29,6 +45,7 @@ export default function ArticleGrid() {
 
   const close = useCallback(() => {
     cancel();
+    unlockSelection();
     setPeek((cur) => {
       if (cur) suppressClick.current = true;
       return null;
@@ -60,26 +77,42 @@ export default function ArticleGrid() {
     };
   }, [peek]);
 
-  useEffect(() => cancel, [cancel]);
+  useEffect(
+    () => () => {
+      cancel();
+      unlockSelection();
+    },
+    [cancel],
+  );
+
+  /** 還沒變成預覽就放開／移開：停止計時並恢復選字（預覽開著時由 close 處理） */
+  const release = () => {
+    cancel();
+    if (!peek) unlockSelection();
+  };
 
   const handlers = (a: Article) => ({
     onPointerDown: (e: React.PointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       suppressClick.current = false;
       start.current = { x: e.clientX, y: e.clientY };
+      lockSelection();
       timer.current = window.setTimeout(() => {
         timer.current = null;
+        window.getSelection()?.removeAllRanges();
         setPeek(a);
         navigator.vibrate?.(10);
       }, HOLD_MS);
     },
     onPointerMove: (e: React.PointerEvent) => {
       const s = start.current;
-      if (s && Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE_TOLERANCE) cancel();
+      if (s && Math.hypot(e.clientX - s.x, e.clientY - s.y) > MOVE_TOLERANCE) release();
     },
-    onPointerUp: cancel,
+    onPointerUp: release,
+    // 手機開始捲動時瀏覽器會送 pointercancel
+    onPointerCancel: release,
     onPointerLeave: () => {
-      if (!peek) cancel();
+      if (!peek) release();
     },
     onClick: (e: React.MouseEvent) => {
       if (suppressClick.current) {
@@ -94,11 +127,11 @@ export default function ArticleGrid() {
   return (
     <>
       <ul className="grid grid-cols-3 gap-[3px] md:gap-1">
-        {articles.map((a) => (
+        {articlesPinnedFirst.map((a) => (
           <li key={a.slug}>
             <Link
               href={articlePath(a)}
-              aria-label={`${a.title}（${a.category}，${articleDateLong(a)}）`}
+              aria-label={`${a.pinned ? "置頂：" : ""}${a.title}（${a.category}，${articleDateLong(a)}）`}
               draggable={false}
               className="group relative block aspect-[3/4] select-none overflow-hidden bg-night-3 [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
               {...handlers(a)}
@@ -116,6 +149,14 @@ export default function ArticleGrid() {
                 />
               ) : (
                 <span className="grid h-full place-items-center p-3 text-center font-serif text-sm text-mist">{a.title}</span>
+              )}
+              {/* 置頂標記（右上角，跟 IG 一樣） */}
+              {a.pinned && (
+                <Pin
+                  aria-hidden
+                  size={18}
+                  className="pointer-events-none absolute right-2 top-2 rotate-45 fill-white text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] md:right-3 md:top-3"
+                />
               )}
               {/* 桌機滑過時淡淡顯示分類與標題 */}
               <span
@@ -142,7 +183,7 @@ function Peek({ a }: { a: Article }) {
       role="dialog"
       aria-modal="true"
       aria-label={`${a.title} 預覽`}
-      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4 backdrop-blur-md [animation:peek-fade_.18s_ease-out]"
+      className="fixed inset-0 z-[60] grid select-none place-items-center bg-black/70 [-webkit-touch-callout:none] p-4 backdrop-blur-md [animation:peek-fade_.18s_ease-out]"
     >
       <div className="grid max-h-[calc(100svh-2rem)] w-full max-w-[400px] overflow-hidden rounded-2xl border border-white/10 bg-night-2 shadow-2xl [animation:peek-pop_.22s_cubic-bezier(.2,.9,.3,1.2)] md:max-w-4xl md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {a.cover && (

@@ -14,6 +14,12 @@ export const metadata: Metadata = pageMeta({
 
 const updates = [
   {
+    date: "12/08 20:21",
+    version: "Beta2026.12.08.22",
+    summary:
+      "文章專欄新增《秋月》電影分析，文章內加入插圖與參考連結；策展論述三篇置頂；文章專欄改為 Instagram 風格的格狀列表，長按可放大預覽，並修正手機長按會選到文字；撕下的電影票根圖片改為與畫面上的票根同比例。",
+  },
+  {
     date: "12/06 21:41",
     version: "Beta2026.12.06.19",
     summary:

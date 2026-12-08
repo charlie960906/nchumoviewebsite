@@ -19,6 +19,8 @@ export type StubSpec = {
   fontFamily: string;
   /** 預設 portrait；手機版傳 landscape */
   layout?: "portrait" | "landscape";
+  /** 畫面上票根的寬÷高；有給就照這個比例畫，撕下來的票根才不會變長或變扁 */
+  ratio?: number;
 };
 
 const PAPER = "#f2f2f0";
@@ -51,13 +53,20 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
   };
 
   const land = s.layout === "landscape";
-  // 票根位置：portrait 為直式（720×860），landscape 為橫式（920×680）
-  const x = land ? 80 : 180;
-  const y = land ? 280 : 140;
-  const w = land ? 920 : 720;
-  const h = land ? 640 : 860;
-  const r = 28;
-  const n = 46;
+  // 票根大小：照畫面上票根的比例，放進最大 920×940 的範圍；沒給比例時用原本的 720×860／920×640。
+  // 內部的字級、間距以原本尺寸為基準，依 k 等比例縮放。下方電影節資訊約佔 200px，整組垂直置中。
+  const baseW = land ? 920 : 720;
+  const baseH = land ? 640 : 860;
+  const ratio = s.ratio && Number.isFinite(s.ratio) && s.ratio > 0 ? s.ratio : baseW / baseH;
+  const w = Math.round(Math.min(920, 940 * ratio));
+  const h = Math.round(w / ratio);
+  const k = Math.min(w / baseW, h / baseH);
+  /** 垂直位置照票根高度等比例分配（k 管字級與水平間距），票根變高時文字跟著往下排、不會擠在上半部 */
+  const ky = h / baseH;
+  const x = Math.round((W - w) / 2);
+  const y = Math.round((H - (h + 200)) / 2);
+  const r = 28 * k;
+  const n = 46 * k;
 
   // 夜空底＋漣漪
   const bg = g.createLinearGradient(0, 0, 0, H);
@@ -82,8 +91,8 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
     let xx = x + n;
     let out = true;
     while (xx < x + w - n) {
-      xx = Math.min(xx + 12, x + w - n);
-      g.lineTo(xx, y + (out ? 0 : 9));
+      xx = Math.min(xx + 12 * k, x + w - n);
+      g.lineTo(xx, y + (out ? 0 : 9 * k));
       out = !out;
     }
     g.arc(x + w, y, n, Math.PI, Math.PI / 2, true);
@@ -99,8 +108,8 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
     let yy = y + n;
     let out = true;
     while (yy < y + h - n) {
-      yy = Math.min(yy + 12, y + h - n);
-      g.lineTo(x + w - (out ? 0 : 9), yy);
+      yy = Math.min(yy + 12 * k, y + h - n);
+      g.lineTo(x + w - (out ? 0 : 9 * k), yy);
       out = !out;
     }
     g.arc(x + w, y + h, n, (Math.PI * 3) / 2, Math.PI, true);
@@ -121,10 +130,10 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
   // 直式條碼（兩種版型都在票根左側）
   const widths = code128B(s.code);
   const total = widths.reduce((a, b) => a + b, 0) + 20;
-  const bx = x + (land ? 70 : 64);
-  const by = y + 80;
-  const bh = h - 160;
-  const bw = land ? 84 : 92;
+  const bx = x + (land ? 70 : 64) * k;
+  const by = y + 80 * k;
+  const bh = h - 160 * k;
+  const bw = (land ? 84 : 92) * k;
   const unit = bh / total;
   g.fillStyle = BAR;
   let at = by + 10 * unit;
@@ -134,27 +143,27 @@ export async function renderStub(s: StubSpec): Promise<Blob> {
   });
 
   // 片名與片目
-  const tx = x + 210;
-  const maxW = x + w - 60 - tx;
+  const tx = x + 210 * k;
+  const maxW = x + w - 60 * k - tx;
   g.textBaseline = "alphabetic";
   g.textAlign = "left";
   g.fillStyle = INK;
-  spacing(10);
-  g.font = `300 64px ${f}`;
-  g.fillText(s.title, tx, y + 150, maxW);
-  spacing(2);
+  spacing(10 * k);
+  g.font = `300 ${64 * k}px ${f}`;
+  g.fillText(s.title, tx, y + 150 * ky, maxW);
+  spacing(2 * k);
   if (s.titleEn) {
-    g.font = `italic 500 38px ${f}`;
-    g.fillText(s.titleEn, tx, y + (land ? 215 : 220), maxW);
+    g.font = `italic 500 ${38 * k}px ${f}`;
+    g.fillText(s.titleEn, tx, y + 150 * ky + (land ? 65 : 70) * k, maxW);
   }
-  g.font = `300 34px ${f}`;
-  const metaTop = y + (land ? 310 : 360);
-  const metaGap = land ? 52 : 60;
+  g.font = `300 ${34 * k}px ${f}`;
+  const metaTop = y + (land ? 310 : 360) * ky;
+  const metaGap = (land ? 52 : 60) * Math.max(k, Math.min(ky, k * 1.4));
   s.meta.forEach((m, i) => g.fillText(m, tx, metaTop + i * metaGap, maxW));
-  spacing(4);
+  spacing(4 * k);
   g.fillStyle = BAR;
-  g.font = `500 26px ${f}`;
-  g.fillText(`ADMIT ONE · ${s.when}`, tx, y + h - (land ? 56 : 80), maxW);
+  g.font = `500 ${26 * k}px ${f}`;
+  g.fillText(`ADMIT ONE · ${s.when}`, tx, y + h - (land ? 56 : 80) * k, maxW);
 
   // 下方電影節資訊
   spacing(2);

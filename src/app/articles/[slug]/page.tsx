@@ -8,6 +8,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import {
   articleBlocks,
   articleDateLong,
+  articleInline,
   articlePath,
   articleReadMin,
   articles,
@@ -18,6 +19,19 @@ import ArticleShare from "@/components/ArticleShare";
 import { ArticleTocMobile, ArticleTocSidebar, type TocItem } from "@/components/ArticleToc";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** 段落／圖說裡的 [文字](網址) 轉成外部連結 */
+function Inline({ text }: { text: string }) {
+  return articleInline(text).map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <a key={i} href={part.href} target="_blank" rel="noopener" className="break-all text-glow underline-offset-4 hover:underline">
+        {part.text}
+      </a>
+    ),
+  );
+}
 
 export const dynamicParams = false;
 export const generateStaticParams = () => articles.map((a) => ({ slug: a.slug }));
@@ -142,12 +156,30 @@ export default async function ArticlePage({ params }: Props) {
                   >
                     {b.text}
                   </h2>
+                ) : b.type === "img" ? (
+                  <figure key={k} className="mt-6 first:mt-0 [h2+&]:mt-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={b.src}
+                      alt={b.alt}
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full max-w-[460px] rounded-xl ring-1 ring-white/10"
+                    />
+                    {b.caption && (
+                      <figcaption className="mt-2 text-xs leading-relaxed text-dim">
+                        <Inline text={b.caption} />
+                      </figcaption>
+                    )}
+                  </figure>
                 ) : (
                   <p key={k} className="mt-5 first:mt-0 [h2+&]:mt-0">
                     {b.lines.map((line, j) => (
                       <span key={j}>
                         {j > 0 && <br />}
-                        {line}
+                        <Inline text={line} />
                       </span>
                     ))}
                   </p>
