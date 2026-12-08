@@ -4,11 +4,13 @@ import { type Zone, type ZoneRoom, zoneName } from "@/lib/zones";
 import SectionHeading from "@/components/SectionHeading";
 import LumaButton from "@/components/LumaButton";
 import RoomPassage from "@/components/RoomPassage";
+import { THEMES_DEV_PATH } from "@/lib/construction";
 
 /** 展區頁完整內容（/themes/[zone]） */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-export default function ZoneDetail({ z }: { z: Zone }) {
+/** preview：Beta 預覽頁（/themes/siu_dev）用，返回連結改連到 /themes_dev */
+export default function ZoneDetail({ z, preview }: { z: Zone; preview?: boolean }) {
 
   return (
     <>
@@ -21,7 +23,7 @@ export default function ZoneDetail({ z }: { z: Zone }) {
           />
         </div>
         <div className="container-x relative pb-12 pt-10 md:pb-16 md:pt-16">
-          <Link href="/themes" className="reveal inline-flex items-center gap-1.5 text-sm text-dim hover:text-glow">
+          <Link href={preview ? THEMES_DEV_PATH : "/themes"} className="reveal inline-flex items-center gap-1.5 text-sm text-dim hover:text-glow">
             <ArrowLeft aria-hidden size={15} /> 展區介紹
           </Link>
           <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3">

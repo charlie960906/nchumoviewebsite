@@ -7,23 +7,33 @@ import { getZone, zoneName, zonePath, zones } from "@/lib/zones";
 import JsonLd from "@/components/JsonLd";
 import ZoneDetail from "@/components/ZoneDetail";
 import UnderConstruction from "@/components/UnderConstruction";
-import { THEMES_UNDER_CONSTRUCTION } from "@/lib/construction";
+import { DEV_SUFFIX, THEMES_UNDER_CONSTRUCTION } from "@/lib/construction";
 
-/** 展區頁：/themes/siu（泅）、/themes/gia（涯） */
+/**
+ * 展區頁：/themes/siu（泅）、/themes/gia（涯）。
+ * 施工期間另有 /themes/siu_dev、/themes/gia_dev：永遠顯示完整 Beta 版，給內部預覽用（noindex、canonical 指回正式網址）。
+ */
 type Props = { params: Promise<{ zone: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => zones.map((z) => ({ zone: z.slug }));
+export const generateStaticParams = () => zones.flatMap((z) => [{ zone: z.slug }, { zone: `${z.slug}${DEV_SUFFIX}` }]);
+
+/** 拆出展區與是否為 Beta 預覽 */
+const parse = (raw: string) => {
+  const dev = raw.endsWith(DEV_SUFFIX);
+  return { z: getZone(dev ? raw.slice(0, -DEV_SUFFIX.length) : raw), dev };
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const z = getZone((await params).zone);
+  const { z, dev } = parse((await params).zone);
   if (!z) return {};
-  const title = `展區「${zoneName(z)}」｜${z.subtitle}`;
-  return pageMeta({ title, description: `「${THEME}」${z.summary}`, path: zonePath(z) });
+  const title = `展區「${zoneName(z)}」｜${z.subtitle}${dev ? "（Beta 預覽）" : ""}`;
+  const meta = pageMeta({ title, description: `「${THEME}」${z.summary}`, path: zonePath(z) });
+  return dev ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 export default async function ZonePage({ params }: Props) {
-  const z = getZone((await params).zone);
+  const { z, dev } = parse((await params).zone);
   if (!z) notFound();
   return (
     <>
@@ -33,7 +43,7 @@ export default async function ZonePage({ params }: Props) {
           { name: zoneName(z), path: zonePath(z) },
         ])}
       />
-      {THEMES_UNDER_CONSTRUCTION ? (
+      {THEMES_UNDER_CONSTRUCTION && !dev ? (
         <UnderConstruction
           char={z.char}
           accent={z.color}
@@ -49,7 +59,7 @@ export default async function ZonePage({ params }: Props) {
           ]}
         />
       ) : (
-        <ZoneDetail z={z} />
+        <ZoneDetail z={z} preview={dev} />
       )}
     </>
   );

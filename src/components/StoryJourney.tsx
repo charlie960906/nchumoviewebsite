@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { m, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { getZone, zonePath } from "@/lib/zones";
+import { previewHref } from "@/lib/construction";
 
 /**
  * 策展理念頁「一滴水的旅程」完整版（直向）：
@@ -442,7 +443,7 @@ function useWide() {
   return wide;
 }
 
-function StageBlock({ s, first, last, mistIn }: { s: Stage; first: boolean; last: boolean; mistIn: boolean }) {
+function StageBlock({ s, first, last, mistIn, preview }: { s: Stage; first: boolean; last: boolean; mistIn: boolean; preview?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.75"] });
   // 關閉動態時，所有畫面直接畫完
@@ -514,7 +515,7 @@ function StageBlock({ s, first, last, mistIn }: { s: Stage; first: boolean; last
             <p className="mt-3 text-[15px] leading-[1.9] text-mist/85 md:text-base">{s.text}</p>
             {s.link && (
               <Link
-                href={s.link.href}
+                href={preview ? previewHref(s.link.href) : s.link.href}
                 className="group mt-5 inline-flex min-h-11 items-center gap-1.5 border-b-2 border-glow text-sm font-bold text-glow hover:border-moon hover:text-moon md:text-base"
               >
                 {s.link.label}
@@ -541,7 +542,8 @@ function rng(seed: number) {
 const r1 = rng(7);
 const STARS = Array.from({ length: 80 }, () => ({ x: r1() * 100, y: r1() * 100, s: 1 + r1() * 2, d: r1() * 5, o: 0.25 + r1() * 0.5 }));
 
-export default function StoryJourney({ labelledBy }: { labelledBy?: string }) {
+/** preview：Beta 預覽頁（/themes_dev）用，展區連結改連到 _dev 版本 */
+export default function StoryJourney({ labelledBy, preview }: { labelledBy?: string; preview?: boolean }) {
   return (
     <section aria-labelledby={labelledBy} className="relative mt-10 overflow-hidden md:mt-4">
       {/* 背景：夜空（上下淡入頁面底色） */}
@@ -585,7 +587,7 @@ export default function StoryJourney({ labelledBy }: { labelledBy?: string }) {
 
       <div className="container-x relative">
         {STAGES.map((s, i) => (
-          <StageBlock key={s.id} s={s} first={i === 0} last={i === STAGES.length - 1} mistIn={!!STAGES[i - 1]?.mistOut} />
+          <StageBlock key={s.id} s={s} first={i === 0} last={i === STAGES.length - 1} mistIn={!!STAGES[i - 1]?.mistOut} preview={preview} />
         ))}
       </div>
 
