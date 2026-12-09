@@ -1,7 +1,5 @@
-Copyright 2014-2019 Adobe (http://www.adobe.com/), with Reserved Font
-Name 'Source'. Source is a trademark of Adobe in the United States
-and/or other countries.
-
+Copyright (c) 2019-2024 justfont (https://justfont.com/huninn/)
+Based on Kosugi Maru (Copyright (c) 2010 MOTOYA CO.,LTD.) and Varela Round (Copyright (c) 2011-2016 The Varela Round Project Authors)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

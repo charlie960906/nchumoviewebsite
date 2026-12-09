@@ -7,7 +7,7 @@
 
 /* Canvas 繪字（場地圖、分享卡）讀這兩個變數 */
 :root {
-  /* 變數名沿用舊名（Canvas 繪字在讀），實際已改成自架字型：內文源樣黑體、標題 851 マカポップ；不再載入 Noto */
+  /* 變數名沿用舊名（Canvas 繪字在讀），實際已改成自架字型：內文源樣黑體、標題 jf open 粉圓；不再載入 Noto */
   --font-noto-sans: "Ripple Body";
   --font-noto-serif: "Ripple Display", "Ripple Body";
 }
@@ -34,7 +34,7 @@
   --font-sans: var(--font-inter), "Ripple Body", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   /* 備用：大波浪圓體 */
   --font-round: "Ripple Round", "Ripple Body", sans-serif;
-  /* 標題：源樣明體 TW Heavy（缺字時退回源樣黑體）；全站 font-serif 的標題都會套用 */
+  /* 標題：jf open 粉圓 2.1（缺字時退回源樣黑體）；全站 font-serif 的標題都會套用 */
   --font-serif: "Ripple Display", "Ripple Body", "Songti TC", "PMingLiU", serif;
   --font-display: var(--font-serif);
   /* 人名、詩句、導演引言：辰宇落雁體 Thin */
